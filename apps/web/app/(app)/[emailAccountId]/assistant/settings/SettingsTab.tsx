@@ -13,6 +13,7 @@ import { PersonalSignatureSetting } from "@/app/(app)/[emailAccountId]/assistant
 import { SentWithSignatureSetting } from "@/app/(app)/[emailAccountId]/assistant/settings/SentWithSignatureSetting";
 import { SignaturesSetting } from "@/app/(app)/[emailAccountId]/assistant/settings/SignaturesSetting";
 import { SnippetsSetting } from "@/app/(app)/[emailAccountId]/assistant/settings/SnippetsSetting";
+import { MailPollingSetting } from "@/app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting";
 import { MultiRuleSetting } from "@/app/(app)/[emailAccountId]/assistant/settings/MultiRuleSetting";
 import { SyncToExtensionSetting } from "@/app/(app)/[emailAccountId]/assistant/settings/SyncToExtensionSetting";
 import { WritingStyleSetting } from "@/app/(app)/[emailAccountId]/assistant/settings/WritingStyleSetting";
@@ -35,6 +36,7 @@ export function SettingsTab() {
         <SectionHeader>
           <Trans>Updates</Trans>
         </SectionHeader>
+        <MailPollingSetting />
         <FollowUpRemindersSetting />
         {env.NEXT_PUBLIC_DIGEST_ENABLED && <DigestSetting />}
       </div>

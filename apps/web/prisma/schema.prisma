@@ -173,6 +173,9 @@ model EmailAccount {
   watchEmailsSubscriptionId      String? // For Outlook subscription ID
   watchEmailsSubscriptionHistory Json? // Historical Outlook subscription IDs: [{ subscriptionId, createdAt, replacedAt }]
   lastSyncedHistoryId            String?
+  // Fork: fetch Gmail changes on a timer instead of Pub/Sub (self-hosted without a public URL). null = off.
+  mailPollIntervalMinutes        Int?
+  mailLastPolledAt               DateTime?
   behaviorProfile                Json?
   personaAnalysis                Json? // ai analysis of the user's persona
   role                           String? // the role confirmed by the user - previously `User.surveyRole`

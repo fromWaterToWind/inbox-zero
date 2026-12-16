@@ -3172,6 +3172,10 @@ msgstr "Absenderkategorien werden geprüft..."
 msgid "Checking your inbox..."
 msgstr "Dein Posteingang wird geprüft..."
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Checks Gmail for new and sent mail on a timer, for installs without Google push notifications. Last fetched: {lastPolled}"
+msgstr "Fragt Gmail regelmäßig nach neuen und gesendeten Mails, für Installationen ohne Push-Benachrichtigungen von Google. Zuletzt abgerufen: {lastPolled}"
+
 #: app/(app)/[emailAccountId]/assistant/ConditionSteps.tsx
 msgid "Choose"
 msgstr "Auswählen"
@@ -3950,6 +3954,10 @@ msgstr "{0} konnte nicht entfernt werden."
 #: app/(app)/[emailAccountId]/compose/compose-error-messages.ts
 msgid "Could not remove the attachment."
 msgstr "Der Anhang konnte nicht entfernt werden."
+
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Could not save"
+msgstr "Speichern fehlgeschlagen"
 
 #: app/(app)/[emailAccountId]/compose/compose-error-messages.ts
 msgid "Could not save this email on the device."
@@ -5725,6 +5733,10 @@ msgstr "Termine, Verabredungen und Erinnerungen"
 msgid "Every"
 msgstr "Alle"
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Every {minutes} min"
+msgstr "Alle {minutes} Min."
+
 #: app/(app)/[emailAccountId]/meetings/join-rule-options.ts
 msgid "Every call with a video link"
 msgstr "Jeder Anruf mit Videolink"
@@ -6277,9 +6289,21 @@ msgstr "Feedback"
 msgid "Feedback Form"
 msgstr "Feedback-Formular"
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Fetch new mail"
+msgstr "Neue Mails abrufen"
+
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Fetch now"
+msgstr "Jetzt abrufen"
+
 #: app/(app)/[emailAccountId]/assistant/BulkProcessActivityLog.tsx
 msgid "Fetching emails..."
 msgstr "E-Mails werden abgerufen..."
+
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Fetching mail failed"
+msgstr "Abruf fehlgeschlagen"
 
 #: app/(app)/[emailAccountId]/drive/DriveSetup.tsx
 #: app/(app)/[emailAccountId]/drive/FilingActivity.tsx
@@ -9067,6 +9091,10 @@ msgstr "Navigation"
 msgid "Needs attention"
 msgstr "Erfordert Aufmerksamkeit"
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "never"
+msgstr "noch nie"
+
 #: app/(app)/[emailAccountId]/settings/ApiKeysSection.tsx
 msgid "Never"
 msgstr "Nie"
@@ -9098,6 +9126,10 @@ msgstr "Neue Bereinigung"
 #: app/(app)/shared/activity/ConversationActivity.tsx
 msgid "New comment"
 msgstr "Neuer Kommentar"
+
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "New mail fetched"
+msgstr "Neue Mails abgerufen"
 
 #: lib/shortcuts/registry.ts
 msgid "New message"
@@ -9470,6 +9502,10 @@ msgstr "Gerade keine weiteren Absender zum Kategorisieren."
 msgid "No name"
 msgstr "Kein Name"
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "No new mail"
+msgstr "Keine neuen Mails"
+
 #: app/(app)/[emailAccountId]/quick-bulk-archive/BulkArchiveTab.tsx
 msgid "No new senders to archive"
 msgstr "Keine neuen Absender zum Archivieren"
@@ -9802,6 +9838,7 @@ msgid "Number of users by rules executed in selected period"
 msgstr "Anzahl der Nutzer nach ausgeführten Regeln im ausgewählten Zeitraum"
 
 #: app/(app)/[emailAccountId]/assistant/RuleForm.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/SensitiveDataPolicySetting.tsx
 msgid "Off"
 msgstr "Aus"

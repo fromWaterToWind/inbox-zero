@@ -14,7 +14,7 @@ Grundsatz: Alles, was automatisch passiert, ist in Inbox Zero selbst einstellbar
 | Stand | Was | Ersetzt |
 |---|---|---|
 | fertig | ⌫ und Entf löschen Mails (nur aus der Liste oder ohne Fokus) | – |
-| offen | Neue Mails abrufen alle X Minuten (Einstellung) + Button „Jetzt abrufen“, Anzeige „zuletzt abgerufen“ | Helfer `melder` (Ersatz für Googles Pub/Sub) |
+| fertig | Neue Mails abrufen alle X Minuten (Einstellung) + Button „Jetzt abrufen“, Anzeige „zuletzt abgerufen“ | Helfer `melder` (Ersatz für Googles Pub/Sub) |
 | offen | Weiterleiten-Aktion: Option „nur PDF/XML-Anhänge, Quittung weglassen wenn Rechnung dabei“ | Helfer `lexware` |
 | offen | Info-Symbol in der Kopfzeile mit allen laufenden Jobs (Scan, Analytics-Nachladen) und Fortschritt | Vorschalt-Server + Scan-Symbol |
 | offen | Reiter „Wartet auf Antwort“ (Awaiting Reply, überfällige aus Follow-up markiert) | – |

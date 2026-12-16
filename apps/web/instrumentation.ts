@@ -3,6 +3,10 @@ import { beforeSend, beforeSendTransaction } from "@/utils/sentry-scrub";
 
 export function register() {
   if (process.env.NEXT_RUNTIME === "nodejs") {
+    // Fork: Gmail polling for installs without Pub/Sub (Settings → Assistant).
+    import("@/utils/mail-polling/scheduler")
+      .then((m) => m.startMailPollScheduler())
+      .catch((error) => Sentry.captureException(error));
     // this is your Sentry.init call from `sentry.server.config.js|ts`
     Sentry.init({
       dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
