@@ -1,0 +1,23 @@
+# Fork fromWaterToWind/inbox-zero
+
+Eigene Fassung von [elie222/inbox-zero](https://github.com/elie222/inbox-zero) für eine selbst gehostete Installation auf dem Mac (Colima, lokales Ollama-Modell).
+
+Grundsatz: Alles, was automatisch passiert, ist in Inbox Zero selbst einstellbar und sichtbar. Keine Hilfsskripte daneben.
+
+## Bauen und aktualisieren
+
+- Branch `eigene`, jeder Push baut `ghcr.io/fromwatertowind/inbox-zero:eigene` (`.github/workflows/eigenes-image.yml`, nur arm64, ~15 min). Die Abläufe des Originals sind im Fork abgeschaltet.
+- Updates vom Original: `git fetch upstream && git merge upstream/main`, dann pushen.
+
+## Änderungen
+
+| Stand | Was | Ersetzt |
+|---|---|---|
+| fertig | ⌫ und Entf löschen Mails (nur aus der Liste oder ohne Fokus) | – |
+| offen | Neue Mails abrufen alle X Minuten (Einstellung) + Button „Jetzt abrufen“, Anzeige „zuletzt abgerufen“ | Helfer `melder` (Ersatz für Googles Pub/Sub) |
+| offen | Weiterleiten-Aktion: Option „nur PDF/XML-Anhänge, Quittung weglassen wenn Rechnung dabei“ | Helfer `lexware` |
+| offen | Info-Symbol in der Kopfzeile mit allen laufenden Jobs (Scan, Analytics-Nachladen) und Fortschritt | Vorschalt-Server + Scan-Symbol |
+| offen | Reiter „Wartet auf Antwort“ (Awaiting Reply, überfällige aus Follow-up markiert) | – |
+| offen | Einmal geladene Mails nicht erneut von Gmail holen (Analytics nutzt gespeicherte Daten) | – |
+| offen | Assistent lernt aus eigenen Antworten (nicht aus Labels) | – |
+| prüfen | Helfer `abhaken` entfällt, Inbox Zero labelt ein- und ausgehend selbst | Helfer `abhaken` |
