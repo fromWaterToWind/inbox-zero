@@ -206,6 +206,24 @@ function buildBuckets(signature: string): ShortcutBucket[] {
   });
 }
 
+// Fork: ⌫ and Entf delete like in other mail clients, but only from the list
+// or with nothing focused. A press that slips out of the composer onto one of
+// its buttons must never trash the conversation and the draft in it.
+const DELETE_KEYS = ["backspace", "delete"];
+function isStrayDeleteKey(
+  target: ShortcutTarget | undefined,
+  event: KeyboardEvent,
+  hotkeysEvent: HotkeysEvent,
+): boolean {
+  if (target?.type !== "entry" || target.entry.id !== "delete") return false;
+  if (!DELETE_KEYS.includes(hotkeysEvent.hotkey)) return false;
+  return (
+    event.target instanceof Element &&
+    event.target !== document.body &&
+    !event.target.closest(SPLIT_CYCLE_ZONE)
+  );
+}
+
 function resolveTarget(
   bucket: ShortcutBucket,
   event: KeyboardEvent,
@@ -213,6 +231,7 @@ function resolveTarget(
 ): ShortcutTarget | undefined {
   if (!bucket.allowWhileTyping && isTypingTarget(event.target)) return;
   const target = bucket.targets.get(hotkeysEvent.hotkey);
+  if (isStrayDeleteKey(target, event, hotkeysEvent)) return;
   if (
     target?.type === "entry" &&
     target.entry.id === "commandPalette" &&

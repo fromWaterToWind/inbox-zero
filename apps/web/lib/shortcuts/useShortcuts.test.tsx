@@ -55,17 +55,29 @@ describe("useShortcuts", () => {
     expect(snooze).toHaveBeenCalledOnce();
   });
 
-  // Backspace is the key pressed most while writing; if focus slips out of
-  // the editor it must not trash the conversation and the draft in it.
-  it("deletes with # but not with Backspace", () => {
+  // Fork: ⌫ and Entf delete from the list or with nothing focused, like in
+  // other mail clients.
+  it("deletes with Backspace, Delete and #", () => {
     const deleteThread = vi.fn();
     renderShortcuts({ delete: deleteThread });
 
     press({ key: "Backspace", code: "Backspace" });
-    expect(deleteThread).not.toHaveBeenCalled();
-
+    press({ key: "Delete", code: "Delete" }, screen.getByText("List row"));
     press({ key: "#", code: "Digit3", shiftKey: true });
-    expect(deleteThread).toHaveBeenCalledOnce();
+
+    expect(deleteThread).toHaveBeenCalledTimes(3);
+  });
+
+  // Backspace is the key pressed most while writing; if focus slips out of
+  // the editor it must not trash the conversation and the draft in it.
+  it("ignores Backspace outside the list and while typing", () => {
+    const deleteThread = vi.fn();
+    renderShortcuts({ delete: deleteThread });
+
+    press({ key: "Backspace", code: "Backspace" }, screen.getByText("Send"));
+    press({ key: "Backspace", code: "Backspace" }, screen.getByRole("textbox"));
+
+    expect(deleteThread).not.toHaveBeenCalled();
   });
 
   it("runs the search shortcut for slash", () => {

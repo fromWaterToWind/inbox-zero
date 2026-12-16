@@ -317,9 +317,10 @@ const SHORTCUT_DEFINITIONS = [
   },
   {
     // `#` sits behind shift on US layouts and in front of it on others.
+    // ⌫ and Entf delete like in every other mail client (fork: fromWaterToWind).
     id: "delete",
-    keys: ["shift+#", "#"],
-    display: ["#"],
+    keys: ["backspace", "delete", "shift+#", "#"],
+    display: ["backspace"],
     scope: "mail",
     group: "Triage",
     label: msg`Delete`,
