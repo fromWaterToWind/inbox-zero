@@ -1,0 +1,41 @@
+# Eigenes Image dieses Forks: ghcr.io/fromwatertowind/inbox-zero:eigene (nur arm64, für den Mac mit Colima).
+# Eigene Datei, damit Updates von elie222/inbox-zero beim Mergen nicht kollidieren.
+name: "Eigenes Image bauen"
+
+on:
+  push:
+    branches: ["eigene"]
+  workflow_dispatch:
+
+concurrency:
+  group: eigenes-image
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    if: github.repository == 'fromWaterToWind/inbox-zero'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile.prod
+          platforms: linux/arm64
+          push: true
+          tags: |
+            ghcr.io/fromwatertowind/inbox-zero:eigene
+            ghcr.io/fromwatertowind/inbox-zero:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
