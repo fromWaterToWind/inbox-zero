@@ -1,4 +1,6 @@
-# Fork: Mac app for my own use, built by .github/workflows/eigene-mac-app.yml.
+# Fork: Mac app for my own use, built by .github/workflows/eigene-mac-app.yml
+# or locally: pnpm build && pnpm exec electron-builder --mac zip --arm64 --config electron-builder.fork.yml
+# (target on the command line: the extended config would add, not replace, targets).
 # Same appId and name as upstream, so it keeps the local mailbox of the app it
 # replaces. Not signed with a Developer ID, no notarization, no menu bar helper
 # (its Developer ID binary is not in the repo), no upstream auto-updates.
@@ -9,8 +11,4 @@ mac:
   forceCodeSigning: false
   identity: "-"
   extraFiles: []
-  target:
-    - target: zip
-      arch:
-        - arm64
 publish: null

@@ -36,7 +36,7 @@ jobs:
         working-directory: apps/desktop
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        run: pnpm build && pnpm exec electron-builder --mac --config electron-builder.fork.yml --publish never
+        run: pnpm build && pnpm exec electron-builder --mac zip --arm64 --config electron-builder.fork.yml --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: inbox-zero-mac
