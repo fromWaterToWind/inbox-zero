@@ -41,6 +41,11 @@ export async function dispatchMailIpc(engine: MailEngine, payload: unknown) {
         status: "ok" as const,
         result: await engine.listDrafts(request.payload.accountId),
       };
+    case "readStatsMessages":
+      return {
+        status: "ok" as const,
+        result: await engine.readStatsMessages(request.payload),
+      };
     case "submitSend":
       return {
         status: "ok" as const,

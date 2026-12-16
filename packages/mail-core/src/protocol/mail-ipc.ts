@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { statsMessagesQuerySchema } from "../stats-export";
 import {
   conversationQuerySchema,
   mailboxCountsQuerySchema,
@@ -71,6 +72,12 @@ export const mailIpcRequestSchema = z.discriminatedUnion("method", [
     requestId: z.string().min(1).max(128),
     method: z.literal("listDrafts"),
     payload: z.object({ accountId: accountIdSchema }),
+  }),
+  z.object({
+    protocolVersion: z.literal(MAIL_IPC_PROTOCOL_VERSION),
+    requestId: z.string().min(1).max(128),
+    method: z.literal("readStatsMessages"),
+    payload: statsMessagesQuerySchema,
   }),
   z.object({
     protocolVersion: z.literal(MAIL_IPC_PROTOCOL_VERSION),

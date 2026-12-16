@@ -1,0 +1,44 @@
+# Mac-App dieses Forks (arm64, ohne Apple-Signatur), als Artefakt zum Herunterladen.
+# Eigene Datei, damit Updates von elie222/inbox-zero beim Mergen nicht kollidieren.
+name: "Eigene Mac-App bauen"
+
+on:
+  push:
+    branches: ["eigene"]
+    paths:
+      - "apps/desktop/**"
+      - "packages/mail-core/**"
+      - "packages/mail-sqlite/**"
+      - ".github/workflows/eigene-mac-app.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: eigene-mac-app
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'fromWaterToWind/inbox-zero'
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter @inboxzero/desktop...
+      - name: App bauen
+        working-directory: apps/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: pnpm build && pnpm exec electron-builder --mac --config electron-builder.fork.yml --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inbox-zero-mac
+          path: apps/desktop/release/*.zip
+          retention-days: 14

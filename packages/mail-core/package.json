@@ -27,6 +27,7 @@
     "./otp": "./src/otp.ts",
     "./sync": "./src/sync.ts",
     "./engine": "./src/engine.ts",
+    "./stats-export": "./src/stats-export.ts",
     "./optimistic-client": "./src/optimistic-client.ts",
     "./canonical": "./src/canonical.ts",
     "./subscriptions": "./src/subscriptions.ts",

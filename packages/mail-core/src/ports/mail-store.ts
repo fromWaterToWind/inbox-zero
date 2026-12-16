@@ -42,6 +42,7 @@ import type {
   SyncPage,
 } from "../sync";
 import type { MessageAttachmentDescriptor, MessageMetadata } from "../messages";
+import type { StatsMessagePage, StatsMessagesQuery } from "../stats-export";
 
 export type ConversationView = {
   key: ConversationKey;
@@ -404,6 +405,7 @@ export interface MailStore {
     revision: LocalRevision;
     operation: OperationState | null;
   }>;
+  readStatsMessages(query: StatsMessagesQuery): Promise<StatsMessagePage>;
   /** Resolves `true` when the stored connection state changed. */
   recordConnection(input: {
     accountId: string;

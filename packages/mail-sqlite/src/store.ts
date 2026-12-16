@@ -4,6 +4,7 @@ import {
   indexContactBacklog,
   readContactSuggestions,
 } from "./contact-suggestions";
+import { readStatsMessages } from "./stats-messages";
 import { hashCanonical } from "@inboxzero/mail-core/canonical";
 import type { HostRuntime } from "@inboxzero/mail-core/ports/runtime";
 import type {
@@ -156,6 +157,9 @@ export async function createSqliteMailStore(
   const store: MailStore = {
     readContactSuggestions(query) {
       return driver.read((tx) => readContactSuggestions(tx, query));
+    },
+    readStatsMessages(query) {
+      return driver.read((tx) => readStatsMessages(tx, query));
     },
     indexContactBacklog() {
       return driver.write(indexContactBacklog);

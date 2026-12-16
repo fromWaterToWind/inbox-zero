@@ -238,7 +238,7 @@ export async function saveBatch({
   };
 }
 
-async function saveEmailMessages(
+export async function saveEmailMessages(
   emails: {
     threadId: string;
     messageId: string;
@@ -304,7 +304,7 @@ async function saveEmailMessages(
       "fromName" = EXCLUDED."fromName",
       "fromDomain" = EXCLUDED."fromDomain",
       "to" = EXCLUDED."to",
-      "unsubscribeLink" = EXCLUDED."unsubscribeLink",
+      "unsubscribeLink" = COALESCE(EXCLUDED."unsubscribeLink", "EmailMessage"."unsubscribeLink"),
       "read" = EXCLUDED."read",
       "sent" = EXCLUDED."sent",
       "draft" = EXCLUDED."draft",

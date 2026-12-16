@@ -3,6 +3,7 @@ import type {
   SubmitConversationCommand,
   SubmitMetadataCommand,
 } from "./commands";
+import type { StatsMessagePage, StatsMessagesQuery } from "./stats-export";
 import type {
   DraftReadResult,
   StoredDraft,
@@ -137,6 +138,7 @@ export type MailClient = {
   queryContactSuggestions?(
     query: ContactSuggestionQuery,
   ): Promise<ContactSuggestion[]>;
+  readStatsMessages?(query: StatsMessagesQuery): Promise<StatsMessagePage>;
   observeMailbox(query: ConversationQuery): QueryHandle<MailboxView>;
   observeMailboxCounts(
     query: MailboxCountsQuery,
@@ -172,6 +174,7 @@ export type MailClient = {
 };
 
 export type MailEngine = MailClient & {
+  readStatsMessages(query: StatsMessagesQuery): Promise<StatsMessagePage>;
   runUntil(deadlineMs: number, signal?: AbortSignal): Promise<void>;
   inspect(): Promise<import("./ports/mail-store").MailStoreInspection>;
   getSyncFreshness(): Promise<MailSyncFreshness[]>;
@@ -224,6 +227,9 @@ export function createMailEngine(input: {
   return {
     queryContactSuggestions(query) {
       return store.readContactSuggestions(query);
+    },
+    readStatsMessages(query) {
+      return store.readStatsMessages(query);
     },
     observeMailbox(query) {
       requestRemoteSearchPages(query, 1);

@@ -203,6 +203,8 @@ async function startBrowserMailEngine(
   return {
     queryContactSuggestions: (query) =>
       callWorker(worker, pending, "queryContactSuggestions", [query]),
+    readStatsMessages: (query) =>
+      callWorker(worker, pending, "readStatsMessages", [query]),
     observeMailbox: (query) => observe("mailbox", [query]),
     observeMailboxCounts: (query) => observe("mailboxCounts", [query]),
     observeMailboxWindow: (query) => {

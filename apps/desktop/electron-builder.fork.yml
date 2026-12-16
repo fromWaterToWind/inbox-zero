@@ -1,0 +1,16 @@
+# Fork: Mac app for my own use, built by .github/workflows/eigene-mac-app.yml.
+# Same appId and name as upstream, so it keeps the local mailbox of the app it
+# replaces. Not signed with a Developer ID, no notarization, no menu bar helper
+# (its Developer ID binary is not in the repo), no upstream auto-updates.
+extends: electron-builder.yml
+mac:
+  hardenedRuntime: false
+  notarize: false
+  forceCodeSigning: false
+  identity: "-"
+  extraFiles: []
+  target:
+    - target: zip
+      arch:
+        - arm64
+publish: null

@@ -19,6 +19,7 @@ Grundsatz: Alles, was automatisch passiert, ist in Inbox Zero selbst einstellbar
 | fertig | Lexware: Regel „Lexware“ leitet per normaler Weiterleiten-Aktion an die Lexware-Belegadresse weiter (Einrichtung, kein Code) | Helfer `lexware` |
 | offen | Info-Symbol in der Kopfzeile mit allen laufenden Jobs (Scan, Analytics-Nachladen) und Fortschritt | Vorschalt-Server + Scan-Symbol |
 | offen | Reiter „Wartet auf Antwort“ (Awaiting Reply, überfällige aus Follow-up markiert) | – |
-| offen | Einmal geladene Mails nicht erneut von Gmail holen (Analytics nutzt gespeicherte Daten) | – |
+| fertig | Analytics liest die Kopfdaten aus dem lokalen Mail-Speicher der Mac-App (`readStatsMessages`) statt sie von Gmail zu holen; ohne lokalen Speicher (Browser) wie bisher Gmail | – |
+| fertig | Eigene Mac-App aus dem Fork (`eigene-mac-app.yml`, `electron-builder.fork.yml`): arm64, ohne Apple-Signatur, ohne Menüleisten-Helfer, ohne Upstream-Auto-Update; gleiche appId, nutzt also den vorhandenen lokalen Speicher | – |
 | offen | Assistent lernt aus eigenen Antworten (nicht aus Labels) | – |
 | fertig | Helfer `abhaken` entfällt, Inbox Zero labelt ein- und ausgehend selbst | Helfer `abhaken` |

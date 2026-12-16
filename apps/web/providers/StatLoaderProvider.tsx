@@ -14,6 +14,9 @@ import { isError } from "@/utils/error";
 import { useAccount } from "@/providers/EmailAccountProvider";
 import { fetchWithAccount } from "@/utils/fetch";
 import { getRetryAfterDelayMs } from "@/utils/retry/provider-retry";
+import { getActiveMailClient } from "@/utils/mail-engine/active-client";
+import { importLocalStats } from "@/utils/stats/import-local-stats";
+import type { StatsMessageRow } from "@inboxzero/mail-core/stats-export";
 
 // Gmail's per-user quota is per minute, and a rate-limited load can report a
 // much shorter Retry-After, so resuming sooner only hits the limit again.
@@ -60,8 +63,23 @@ class StatLoader {
     const existing = this.#inFlight.get(key);
     if (existing) return existing;
 
+    const localClient = getActiveMailClient();
+    const request = localClient?.readStatsMessages
+      ? importLocalStats({
+          accountId: emailAccountId,
+          readPage: localClient.readStatsMessages.bind(localClient),
+          savePage: (rows) => saveLocalStatsPage(emailAccountId, rows),
+        })
+          .then(() => undefined)
+          .finally(() => this.#inFlight.delete(key))
+      : this.#loadFromProvider(emailAccountId, loadBefore, key);
+    this.#inFlight.set(key, request);
+    return request;
+  }
+
+  #loadFromProvider(emailAccountId: string, loadBefore: boolean, key: string) {
     // Reads use an independent request so they cannot queue ahead of UI saves.
-    const request = fetchWithAccount({
+    return fetchWithAccount({
       url: "/api/user/stats/load",
       emailAccountId,
       init: {
@@ -83,9 +101,23 @@ class StatLoader {
           throw new Error("Error loading stats.");
       })
       .finally(() => this.#inFlight.delete(key));
-    this.#inFlight.set(key, request);
-    return request;
   }
+}
+
+async function saveLocalStatsPage(
+  emailAccountId: string,
+  rows: StatsMessageRow[],
+) {
+  const response = await fetchWithAccount({
+    url: "/api/user/stats/import-local",
+    emailAccountId,
+    init: {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ rows }),
+    },
+  });
+  if (!response.ok) throw new Error("Error saving local stats.");
 }
 
 const statLoader = new StatLoader();

@@ -82,6 +82,7 @@ export function createMailIpcClient(
       }
       return response.result as never;
     },
+    readStatsMessages: (query) => call("readStatsMessages", query),
     submitSend: (payload) => call("submitSend", payload),
     cancelOperation: (payload) => call("cancelOperation", payload),
     requestSync: (accountIds) =>
