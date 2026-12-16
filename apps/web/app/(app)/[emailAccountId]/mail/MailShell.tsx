@@ -1,5 +1,6 @@
 "use client";
 
+import { arrowScrollsOpenMail } from "./arrow-navigation";
 import type { ListThread } from "./types";
 
 import { MailPanelErrorBoundary } from "@/app/(app)/[emailAccountId]/mail/MailPanelErrorBoundary";
@@ -1689,11 +1690,11 @@ export function MailShell() {
           ? senderCommands?.toggleAutoArchive
           : undefined,
       next: (event) => {
-        if (openThreadId && event?.key === "ArrowDown") return;
+        if (openThreadId && arrowScrollsOpenMail(event)) return;
         move(1);
       },
       previous: (event) => {
-        if (openThreadId && event?.key === "ArrowUp") return;
+        if (openThreadId && arrowScrollsOpenMail(event)) return;
         move(-1);
       },
       open: openThreadId

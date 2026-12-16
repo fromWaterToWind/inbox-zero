@@ -14,8 +14,9 @@ Grundsatz: Alles, was automatisch passiert, ist in Inbox Zero selbst einstellbar
 | Stand | Was | Ersetzt |
 |---|---|---|
 | fertig | ⌫ und Entf löschen Mails (nur aus der Liste oder ohne Fokus) | – |
+| fertig | ↓/↑ wechseln die Mail auch bei offener Vorschau; nur mit Fokus in der Mail scrollen sie | – |
 | fertig | Neue Mails abrufen alle X Minuten (Einstellung) + Button „Jetzt abrufen“, Anzeige „zuletzt abgerufen“ | Helfer `melder` (Ersatz für Googles Pub/Sub) |
-| offen | Weiterleiten-Aktion: Option „nur PDF/XML-Anhänge, Quittung weglassen wenn Rechnung dabei“ | Helfer `lexware` |
+| offen | Lexware: Regel „Lexware“ leitet per normaler Weiterleiten-Aktion an die Lexware-Belegadresse weiter (Einrichtung, kein Code) | Helfer `lexware` |
 | offen | Info-Symbol in der Kopfzeile mit allen laufenden Jobs (Scan, Analytics-Nachladen) und Fortschritt | Vorschalt-Server + Scan-Symbol |
 | offen | Reiter „Wartet auf Antwort“ (Awaiting Reply, überfällige aus Follow-up markiert) | – |
 | offen | Einmal geladene Mails nicht erneut von Gmail holen (Analytics nutzt gespeicherte Daten) | – |
