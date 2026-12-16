@@ -4,6 +4,7 @@ import prisma from "@/utils/prisma";
 import type { Logger } from "@/utils/logger";
 import { getGmailClientForEmail } from "@/utils/email-account-client";
 import { processHistoryForUser } from "@/utils/webhook/google/process-history";
+import { notifyMailboxChanged } from "@/utils/mailbox-push";
 import { isGoogleProvider } from "@/utils/email/provider-types";
 import { hasNewHistory, isPollDue } from "@/utils/mail-polling/poll-due";
 
@@ -31,6 +32,8 @@ export async function pollGmailAccount(
     {},
     logger,
   );
+  // Like Google push: tells open windows to sync, so new mail shows up at once.
+  await notifyMailboxChanged({ emailAccountId, logger });
   return { newMail: true };
 }
 

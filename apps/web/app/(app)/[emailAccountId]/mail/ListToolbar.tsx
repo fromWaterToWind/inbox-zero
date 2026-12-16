@@ -44,6 +44,7 @@ import {
   rememberRecentSearch,
 } from "@/store/mail-search-history";
 import type { MailLayoutMode } from "@/app/(app)/[emailAccountId]/mail/types";
+import { FetchMailButton } from "@/app/(app)/[emailAccountId]/mail/FetchMailButton";
 import { Tooltip } from "@/components/Tooltip";
 import { useSidebar } from "@/components/ui/sidebar";
 import { getShortcutHint } from "@/lib/shortcuts/registry";
@@ -333,6 +334,10 @@ export const ListToolbar = memo(function ListToolbar({
           onOpenSetup={onOpenSetup}
           isSetupSuggested={isSetupSuggested}
         />
+      ) : null}
+
+      {selectedCount === 0 ? (
+        <FetchMailButton className={toolbarButton} />
       ) : null}
 
       {selectedCount === 0 ? (

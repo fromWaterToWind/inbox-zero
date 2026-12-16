@@ -6293,6 +6293,10 @@ msgstr "Feedback-Formular"
 msgid "Fetch new mail"
 msgstr "Neue Mails abrufen"
 
+#: app/(app)/[emailAccountId]/mail/FetchMailButton.tsx
+msgid "Fetch new mail now"
+msgstr "Neue Mails jetzt abrufen"
+
 #: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
 msgid "Fetch now"
 msgstr "Jetzt abrufen"
@@ -6302,6 +6306,7 @@ msgid "Fetching emails..."
 msgstr "E-Mails werden abgerufen..."
 
 #: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+#: app/(app)/[emailAccountId]/mail/FetchMailButton.tsx
 msgid "Fetching mail failed"
 msgstr "Abruf fehlgeschlagen"
 
