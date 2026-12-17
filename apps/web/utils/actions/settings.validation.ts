@@ -7,6 +7,8 @@ export const saveDigestScheduleBody = z.object({
   intervalDays: z.number().nullable(),
   daysOfWeek: z.number().nullable(),
   timeOfDay: z.coerce.date().nullable(),
+  /** Fork: further send times on the same days. */
+  extraTimesOfDay: z.array(z.coerce.date()).max(6).default([]),
   occurrences: z.number().nullable(),
 });
 export type SaveDigestScheduleBody = z.infer<typeof saveDigestScheduleBody>;

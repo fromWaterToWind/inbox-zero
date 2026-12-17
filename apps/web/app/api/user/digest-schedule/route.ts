@@ -26,6 +26,7 @@ async function getDigestSchedule({
       occurrences: true,
       daysOfWeek: true,
       timeOfDay: true,
+      extraTimesOfDay: true,
       lastOccurrenceAt: true,
       nextOccurrenceAt: true,
     },

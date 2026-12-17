@@ -50,6 +50,47 @@ describe("isDigestScheduleDue", () => {
 });
 
 describe("getDigestScheduleProgression", () => {
+  // Fork: several send times a day. Local dates, as the schedule uses local hours.
+  describe("with extra times of day", () => {
+    // Built per test: beforeAll switches to UTC after collection.
+    const schedule = () => ({
+      intervalDays: 1,
+      occurrences: 1,
+      daysOfWeek: null,
+      timeOfDay: createCanonicalTimeOfDay(8, 0),
+      extraTimesOfDay: [
+        createCanonicalTimeOfDay(18, 0),
+        createCanonicalTimeOfDay(13, 0),
+      ],
+    });
+
+    it("moves on to the next time on the same day", () => {
+      const progression = getDigestScheduleProgression(
+        {
+          ...schedule(),
+          nextOccurrenceAt: new Date(2026, 0, 10, 8, 0),
+        },
+        new Date(2026, 0, 10, 8, 3),
+      );
+
+      expect(progression.nextOccurrenceAt).toEqual(
+        new Date(2026, 0, 10, 13, 0),
+      );
+    });
+
+    it("moves on to the first time of the next day after the last one", () => {
+      const progression = getDigestScheduleProgression(
+        {
+          ...schedule(),
+          nextOccurrenceAt: new Date(2026, 0, 10, 18, 0),
+        },
+        new Date(2026, 0, 10, 18, 2),
+      );
+
+      expect(progression.nextOccurrenceAt).toEqual(new Date(2026, 0, 11, 8, 0));
+    });
+  });
+
   it("uses scheduled occurrence time to avoid drift when processing late", () => {
     const now = new Date("2026-01-10T17:23:00.000Z");
     const scheduledAt = new Date("2026-01-10T17:00:00.000Z");

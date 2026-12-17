@@ -119,6 +119,7 @@ export function bitmaskToDaysOfWeek(bitmask: number): number[] {
  * @param schedule.daysOfWeek - Bitmask of days of the week (see DAYS constant)
  * @param schedule.intervalDays - Number of days between occurrences
  * @param schedule.timeOfDay - Time of day for the occurrence (if unset, defaults to midnight)
+ * @param schedule.extraTimesOfDay - Fork: further times on the same days; the soonest wins
  * @param schedule.occurrences - Number of occurrences within the interval
  * @param schedule.lastOccurrenceAt - The last occurrence time (used as reference point)
  * @returns The next occurrence date, or null if no valid pattern is found
@@ -128,10 +129,32 @@ export function calculateNextScheduleDate(
     Schedule,
     "intervalDays" | "daysOfWeek" | "timeOfDay" | "occurrences"
   > &
-    Partial<Pick<Schedule, "lastOccurrenceAt">>,
+    Partial<Pick<Schedule, "lastOccurrenceAt" | "extraTimesOfDay">>,
 ): Date | null {
   if (!frequency) return null;
+  return earliestDate(
+    [frequency.timeOfDay, ...(frequency.extraTimesOfDay ?? [])].map(
+      (timeOfDay) => nextDateAtTime({ ...frequency, timeOfDay }),
+    ),
+  );
+}
 
+// Fork: the soonest of the given dates; null when there is none.
+function earliestDate(dates: (Date | null)[]): Date | null {
+  let earliest: Date | null = null;
+  for (const date of dates) {
+    if (date && (!earliest || date < earliest)) earliest = date;
+  }
+  return earliest;
+}
+
+function nextDateAtTime(
+  frequency: Pick<
+    Schedule,
+    "intervalDays" | "daysOfWeek" | "timeOfDay" | "occurrences"
+  > &
+    Partial<Pick<Schedule, "lastOccurrenceAt">>,
+): Date | null {
   const { intervalDays, daysOfWeek, timeOfDay, occurrences, lastOccurrenceAt } =
     frequency;
 

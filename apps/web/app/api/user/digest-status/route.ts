@@ -29,6 +29,7 @@ async function getData({ emailAccountId }: { emailAccountId: string }) {
             occurrences: true,
             daysOfWeek: true,
             timeOfDay: true,
+            extraTimesOfDay: true,
             lastOccurrenceAt: true,
             nextOccurrenceAt: true,
           },

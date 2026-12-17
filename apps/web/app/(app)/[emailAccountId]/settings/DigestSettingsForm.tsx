@@ -37,14 +37,15 @@ import {
   SelectTrigger,
 } from "@/components/ui/select";
 import { FormItem } from "@/components/ui/form";
-import {
-  createCanonicalTimeOfDay,
-  dayOfWeekToBitmask,
-  bitmaskToDayOfWeek,
-} from "@/utils/schedule";
+import { dayOfWeekToBitmask, bitmaskToDayOfWeek } from "@/utils/schedule";
 import { getEstimatedDigestDeliveryAt } from "@/utils/digest/schedule";
 import { getAccountScopedKey } from "@/utils/swr";
 import { reconcileDigestSelection } from "@/app/(app)/[emailAccountId]/settings/digest-selection";
+import { ExtraDigestTimes } from "@/app/(app)/[emailAccountId]/settings/ExtraDigestTimes";
+import {
+  canonicalToTimeString,
+  timeStringToCanonical,
+} from "@/app/(app)/[emailAccountId]/settings/digest-times";
 
 const digestSettingsSchema = z.object({
   selectedItems: z.set(z.string()),
@@ -52,6 +53,7 @@ const digestSettingsSchema = z.object({
   schedule: z.string().min(1, "Please select a frequency"),
   dayOfWeek: z.string().min(1, "Please select a day"),
   time: z.string().min(1, "Please select a time"),
+  extraTimes: z.array(z.string().min(1)),
 });
 
 type DigestSettingsFormValues = z.infer<typeof digestSettingsSchema>;
@@ -145,6 +147,7 @@ function LoadedDigestSettingsForm({
     schedule: initialSchedule,
     dayOfWeek: initialDayOfWeek,
     time: initialTime,
+    extraTimes: initialExtraTimes,
   } = getInitialScheduleProps(digestStatus.schedule);
 
   const {
@@ -159,6 +162,7 @@ function LoadedDigestSettingsForm({
       schedule: initialSchedule,
       dayOfWeek: initialDayOfWeek,
       time: initialTime,
+      extraTimes: initialExtraTimes,
     },
   });
 
@@ -231,7 +235,7 @@ function LoadedDigestSettingsForm({
       });
 
       // Handle schedule update
-      const { schedule, dayOfWeek, time } = data;
+      const { schedule, dayOfWeek, time, extraTimes } = data;
 
       let intervalDays: number;
       switch (schedule) {
@@ -245,17 +249,12 @@ function LoadedDigestSettingsForm({
           intervalDays = 1;
       }
 
-      const [hourStr, minuteStr] = time.split(":");
-      const hour24 = Number.parseInt(hourStr, 10);
-      const minute = Number.parseInt(minuteStr, 10);
-
-      const timeOfDay = createCanonicalTimeOfDay(hour24, minute);
-
       const scheduleUpdateData = {
         intervalDays,
         occurrences: 1,
         daysOfWeek: dayOfWeekToBitmask(Number.parseInt(dayOfWeek, 10)),
-        timeOfDay,
+        timeOfDay: timeStringToCanonical(time),
+        extraTimesOfDay: extraTimes.map(timeStringToCanonical),
       };
 
       // Execute both updates
@@ -407,6 +406,10 @@ function LoadedDigestSettingsForm({
                 onChange={(value) => setValue("time", value)}
               />
             </div>
+            <ExtraDigestTimes
+              times={watchedValues.extraTimes}
+              onChange={(times) => setValue("extraTimes", times)}
+            />
             <MutedText className="mt-2">
               <Trans>Usually sent within 5 minutes.</Trans>
               {digestStatus.delivery.estimatedNextDeliveryAt && (
@@ -623,23 +626,16 @@ function getInitialScheduleProps(
   })();
 
   const initialTime = digestSchedule?.timeOfDay
-    ? (() => {
-        const hours = new Date(digestSchedule.timeOfDay)
-          .getHours()
-          .toString()
-          .padStart(2, "0");
-        const minutes = new Date(digestSchedule.timeOfDay)
-          .getMinutes()
-          .toString()
-          .padStart(2, "0");
-        return `${hours}:${minutes}`;
-      })()
+    ? canonicalToTimeString(digestSchedule.timeOfDay)
     : "09:00";
 
   return {
     schedule: initialSchedule,
     dayOfWeek: initialDayOfWeek,
     time: initialTime,
+    extraTimes: (digestSchedule?.extraTimesOfDay ?? []).map(
+      canonicalToTimeString,
+    ),
   };
 }
 

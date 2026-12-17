@@ -174,13 +174,20 @@ export const updateDigestScheduleAction = actionClient
   .action(async ({ ctx: { emailAccountId, userId }, parsedInput }) => {
     await assertCanUseDigests(userId);
 
-    const { intervalDays, daysOfWeek, timeOfDay, occurrences } = parsedInput;
+    const {
+      intervalDays,
+      daysOfWeek,
+      timeOfDay,
+      extraTimesOfDay,
+      occurrences,
+    } = parsedInput;
 
     const create: Prisma.ScheduleUpsertArgs["create"] = {
       emailAccountId,
       intervalDays,
       daysOfWeek,
       timeOfDay,
+      extraTimesOfDay,
       occurrences,
       lastOccurrenceAt: new Date(),
       nextOccurrenceAt: calculateNextScheduleDate({

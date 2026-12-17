@@ -13,7 +13,8 @@ type DigestScheduleForProgression = Pick<
   | "daysOfWeek"
   | "timeOfDay"
   | "nextOccurrenceAt"
->;
+> &
+  Partial<Pick<Schedule, "extraTimesOfDay">>;
 
 export function isDigestScheduleDue(
   schedule: Pick<Schedule, "nextOccurrenceAt"> | null | undefined,

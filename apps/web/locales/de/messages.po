@@ -15173,3 +15173,15 @@ msgstr "Tab ausblenden"
 #: app/(app)/[emailAccountId]/mail/SplitTabs.tsx
 msgid "Show “{0}” again"
 msgstr "„{0}“ wieder einblenden"
+
+#: app/(app)/[emailAccountId]/settings/ExtraDigestTimes.tsx
+msgid "and at"
+msgstr "und um"
+
+#: app/(app)/[emailAccountId]/settings/ExtraDigestTimes.tsx
+msgid "Remove time"
+msgstr "Uhrzeit entfernen"
+
+#: app/(app)/[emailAccountId]/settings/ExtraDigestTimes.tsx
+msgid "Add another time"
+msgstr "Weitere Uhrzeit"
