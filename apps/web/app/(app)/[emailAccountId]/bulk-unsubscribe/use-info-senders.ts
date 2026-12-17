@@ -30,7 +30,7 @@ export function useMarkInfoSenders({
 
     toast.promise(executeAsync({ froms: items.map((item) => item.name) }), {
       loading: t`Marking ${names} as info...`,
-      success: t`${names} marked as info, older emails deleted`,
+      success: t`${names} marked as info, older emails are being deleted in the background`,
       error: (error: unknown) =>
         getBulkActionErrorMessage(error, t`Could not mark as info`),
     });

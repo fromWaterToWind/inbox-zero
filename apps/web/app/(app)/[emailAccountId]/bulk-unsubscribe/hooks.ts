@@ -1113,7 +1113,7 @@ export function useBulkDelete<T extends Row>({
 
     toast.promise(promise, {
       loading: t`Deleting emails from ${displayNames}...`,
-      success: t`Deleted emails from ${displayNames}`,
+      success: t`Deleting emails from ${displayNames} in the background`,
       error: (error: unknown) =>
         getBulkActionErrorMessage(
           error,

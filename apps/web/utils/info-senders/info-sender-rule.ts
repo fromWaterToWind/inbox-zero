@@ -25,7 +25,7 @@ export async function addInfoSenders({
 }) {
   const rule = await prisma.rule.findUnique({
     where: {
-      emailAccountId_name: { emailAccountId, name: INFO_SENDER_RULE_NAME },
+      name_emailAccountId: { name: INFO_SENDER_RULE_NAME, emailAccountId },
     },
     select: { id: true, from: true },
   });
@@ -41,7 +41,15 @@ export async function addInfoSenders({
   await createRule({
     result: {
       name: INFO_SENDER_RULE_NAME,
-      condition: { static: { from: addSendersToFromPattern(null, senders) } },
+      condition: {
+        conditionalOperator: null,
+        aiInstructions: null,
+        static: {
+          from: addSendersToFromPattern(null, senders),
+          to: null,
+          subject: null,
+        },
+      },
       actions: [
         { type: ActionType.LABEL, fields: { label: INFO_SENDER_LABEL } },
         {

@@ -1,8 +1,9 @@
 import type { ProviderMailboxSearch } from "@/utils/email/types";
 import {
+  afterThreadTrashed,
   getGmailSenderTrashQuery,
   type TrashFromSendersOptions,
-} from "@/utils/email/sender-trash-age";
+} from "@/utils/email/sender-trash-options";
 import { getBatchWithRetry } from "@/utils/gmail/batch-with-retry";
 import { getCompleteGmailThread } from "@/utils/gmail/thread";
 import type { LocalMailSyncRequest } from "@/utils/actions/local-mail-sync.validation";
@@ -841,6 +842,8 @@ export class GmailProvider implements EmailProvider {
         }
       } while (nextPageToken);
 
+      await options?.onThreadsListed?.(allThreadIds.size);
+
       // Trash threads one by one (no bulk delete permission in Gmail)
       if (allThreadIds.size > 0) {
         const successfullyTrashedThreadIds = new Set<string>();
@@ -857,6 +860,7 @@ export class GmailProvider implements EmailProvider {
             });
             // Continue processing remaining threads
           }
+          await afterThreadTrashed(options);
         }
 
         if (successfullyTrashedThreadIds.size > 0) {

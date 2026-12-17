@@ -2,7 +2,7 @@ import chunk from "lodash/chunk";
 import {
   getTrashCutoffDate,
   type TrashFromSendersOptions,
-} from "@/utils/email/sender-trash-age";
+} from "@/utils/email/sender-trash-options";
 import type { ProviderMailboxSearch } from "@/utils/email/types";
 import type { LocalMailSyncRequest } from "@/utils/actions/local-mail-sync.validation";
 import type { LocalMailSyncResponse } from "@/utils/email/local-mail-sync-types";

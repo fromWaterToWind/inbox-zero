@@ -56,6 +56,7 @@ import { Card } from "@/components/ui/card";
 import { SearchBar } from "@/app/(app)/[emailAccountId]/bulk-unsubscribe/SearchBar";
 import { useToggleSelect } from "@/hooks/useToggleSelect";
 import { BulkActions } from "@/app/(app)/[emailAccountId]/bulk-unsubscribe/BulkActions";
+import { TrashProgress } from "@/app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress";
 import { ArchiveProgress } from "@/app/(app)/[emailAccountId]/bulk-unsubscribe/ArchiveProgress";
 import { ClientOnly } from "@/components/ClientOnly";
 import { useAccount } from "@/providers/EmailAccountProvider";
@@ -565,6 +566,7 @@ export function BulkUnsubscribe() {
 
       <ClientOnly>
         <ArchiveProgress />
+        <TrashProgress />
       </ClientOnly>
 
       <Card className="mt-2 md:mt-4 max-sm:border-0 max-sm:shadow-none">

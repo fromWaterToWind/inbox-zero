@@ -6,6 +6,7 @@ import {
   bulkSenderActionSchema,
 } from "@/utils/actions/mail-bulk-action.validation";
 import { createEmailProvider } from "@/utils/email/provider";
+import { trashSendersInBackground } from "@/utils/email/trash-senders-in-background";
 
 export const bulkArchiveThreadsAction = actionClient
   .metadata({ name: "bulkArchiveThreads" })
@@ -76,10 +77,13 @@ export const bulkTrashAction = actionClient
         logger,
       });
 
-      await emailProvider.bulkTrashFromSenders(
+      // Fork: in the background, so the app stays usable while it runs.
+      trashSendersInBackground({
+        emailProvider,
         froms,
-        emailAccount.email,
+        ownerEmail: emailAccount.email,
         emailAccountId,
-      );
+        logger,
+      });
     },
   );

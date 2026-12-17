@@ -15143,9 +15143,25 @@ msgid "Marking {names} as info..."
 msgstr "{names} wird als Info markiert..."
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
-msgid "{names} marked as info, older emails deleted"
-msgstr "{names} ist jetzt Info, ältere Mails sind gelöscht"
+msgid "{names} marked as info, older emails are being deleted in the background"
+msgstr "{names} ist jetzt Info, ältere Mails werden im Hintergrund gelöscht"
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
 msgid "Could not mark as info"
 msgstr "Konnte nicht als Info markiert werden"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/hooks.ts
+msgid "Deleting emails from {displayNames} in the background"
+msgstr "E-Mails von {displayNames} werden im Hintergrund gelöscht"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress.tsx
+msgid "Deleting emails in the background..."
+msgstr "E-Mails werden im Hintergrund gelöscht..."
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress.tsx
+msgid "Deleting complete!"
+msgstr "Löschen abgeschlossen!"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress.tsx
+msgid "conversations"
+msgstr "Unterhaltungen"
