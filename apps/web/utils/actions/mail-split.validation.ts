@@ -81,6 +81,12 @@ export const setMailSplitBundleBody = z.object({
   bundleInInbox: z.boolean(),
 });
 
+// Fork: hide a tab from the tab bar.
+export const setMailSplitHiddenBody = z.object({
+  id: z.string(),
+  hidden: z.boolean(),
+});
+
 export const setMailSplitHideFromAllBody = z.object({
   id: z.string(),
   hideFromAll: z.boolean(),

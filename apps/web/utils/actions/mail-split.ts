@@ -1,6 +1,7 @@
 "use server";
 
 import prisma from "@/utils/prisma";
+import { setSplitHidden } from "@/utils/split-inbox/hidden-splits";
 import { actionClient } from "@/utils/actions/safe-action";
 import { SafeError } from "@/utils/error";
 import {
@@ -10,6 +11,7 @@ import {
   deleteMailSplitBody,
   reorderMailSplitsBody,
   setMailSplitBundleBody,
+  setMailSplitHiddenBody,
   setMailSplitHideFromAllBody,
   updateMailPreferencesBody,
   updateMailSplitBody,
@@ -163,6 +165,27 @@ export const setMailSplitBundleAction = actionClient
       if (!count) throw new SafeError("Split not found");
     },
   );
+
+// Fork: hide a tab from the tab bar, or show it again.
+export const setMailSplitHiddenAction = actionClient
+  .metadata({ name: "setMailSplitHidden" })
+  .inputSchema(setMailSplitHiddenBody)
+  .action(async ({ ctx: { emailAccountId }, parsedInput: { id, hidden } }) => {
+    const account = await prisma.emailAccount.findUnique({
+      where: { id: emailAccountId },
+      select: { mailHiddenSplitIds: true },
+    });
+    await prisma.emailAccount.update({
+      where: { id: emailAccountId },
+      data: {
+        mailHiddenSplitIds: setSplitHidden(
+          account?.mailHiddenSplitIds ?? [],
+          id,
+          hidden,
+        ),
+      },
+    });
+  });
 
 export const setMailSplitHideFromAllAction = actionClient
   .metadata({ name: "setMailSplitHideFromAll" })

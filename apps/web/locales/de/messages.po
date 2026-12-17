@@ -15165,3 +15165,11 @@ msgstr "Löschen abgeschlossen!"
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress.tsx
 msgid "conversations"
 msgstr "Unterhaltungen"
+
+#: app/(app)/[emailAccountId]/mail/SplitTabs.tsx
+msgid "Hide tab"
+msgstr "Tab ausblenden"
+
+#: app/(app)/[emailAccountId]/mail/SplitTabs.tsx
+msgid "Show “{0}” again"
+msgstr "„{0}“ wieder einblenden"

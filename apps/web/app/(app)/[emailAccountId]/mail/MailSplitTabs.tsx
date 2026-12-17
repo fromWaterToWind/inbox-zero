@@ -23,6 +23,7 @@ import {
   deleteMailSplitAction,
   reorderMailSplitsAction,
   setMailSplitBundleAction,
+  setMailSplitHiddenAction,
   updateMailSplitAction,
 } from "@/utils/actions/mail-split";
 import { toggleRuleAction } from "@/utils/actions/rule";
@@ -33,6 +34,7 @@ import {
 import { getActionErrorMessage } from "@/utils/error";
 import { GmailLabel } from "@/utils/gmail/label";
 import type { MailSplitFilterDraft } from "@/utils/split-inbox/split-filters";
+import { setSplitHidden } from "@/utils/split-inbox/hidden-splits";
 import type {
   MailSplit,
   PortableLabelSplit,
@@ -46,6 +48,7 @@ import type { EmailLabels } from "@/providers/email-label-types";
  */
 export const MailSplitTabs = memo(function MailSplitTabs({
   splits,
+  hiddenSplits,
   activeSplitId,
   onSelectSplit,
   allSplitId,
@@ -59,6 +62,8 @@ export const MailSplitTabs = memo(function MailSplitTabs({
   showDivider,
 }: {
   splits: (MailSplit & MailSplitTab)[];
+  /** Fork: tabs the user hid, offered in the menu to show again. */
+  hiddenSplits: { id: string; name: string }[];
   activeSplitId: string | null;
   onSelectSplit: (splitId: string | null) => void;
   allSplitId?: string;
@@ -281,6 +286,40 @@ export const MailSplitTabs = memo(function MailSplitTabs({
     [emailAccountId, mutateSettings, settings, t],
   );
 
+  // Fork: hide a tab from the bar, or show it again.
+  const onToggleHidden = useCallback(
+    async (splitId: string, hidden: boolean) => {
+      if (!settings) return;
+      const loadedSettings = settings;
+      const withHidden = (base: typeof loadedSettings) => ({
+        ...base,
+        hiddenSplitIds: setSplitHidden(base.hiddenSplitIds, splitId, hidden),
+      });
+      if (hidden && activeSplitId === splitId) onSelectSplit(null);
+      await mutateSettings(
+        async (current) => {
+          const result = await setMailSplitHiddenAction(emailAccountId, {
+            id: splitId,
+            hidden,
+          });
+          if (result?.serverError || result?.validationErrors)
+            throw new Error(getActionErrorMessage(result));
+          return withHidden(current ?? loadedSettings);
+        },
+        {
+          optimisticData: (current) => withHidden(current ?? loadedSettings),
+          revalidate: true,
+          rollbackOnError: true,
+        },
+      ).catch((error) => {
+        toast.error(
+          error instanceof Error ? error.message : t`Couldn't save that`,
+        );
+      });
+    },
+    [activeSplitId, emailAccountId, mutateSettings, onSelectSplit, settings, t],
+  );
+
   const onToggleSystemType = useCallback(
     async (systemType: SystemType, enabled: boolean) => {
       const result = await toggleRuleAction(emailAccountId, {
@@ -309,6 +348,8 @@ export const MailSplitTabs = memo(function MailSplitTabs({
         allSplitId={allSplitId}
         onOpenAllSettings={onOpenAllSettings}
         onDelete={onDelete}
+        hiddenSplits={isAllAccounts ? undefined : hiddenSplits}
+        onToggleHidden={isAllAccounts ? undefined : onToggleHidden}
         onToggleBundle={
           settings?.bundleInbox && !isAllAccounts ? onToggleBundle : undefined
         }

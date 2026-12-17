@@ -207,6 +207,8 @@ model EmailAccount {
   /// Collapses the inbox's other mail from one sender into one row.
   mailGroupBySender   Boolean        @default(true)
   mailDefaultSplitId  String?
+  /// Fork: tabs hidden from the tab bar: a split id, "all" or "other".
+  mailHiddenSplitIds  String[]       @default([])
   mailSetup           MailSetupState @default(PENDING)
 
   includeInAllAccounts Boolean @default(true)

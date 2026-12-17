@@ -15,6 +15,7 @@ export async function getMailSettings({
       mailBundleInbox: true,
       mailGroupBySender: true,
       mailDefaultSplitId: true,
+      mailHiddenSplitIds: true,
       mailSetup: true,
       mailSplits: {
         // createdAt breaks ties so tab order can't shuffle between requests
@@ -41,6 +42,7 @@ export async function getMailSettings({
     bundleInbox: emailAccount?.mailBundleInbox ?? false,
     groupBySender: emailAccount?.mailGroupBySender ?? true,
     defaultSplitId: emailAccount?.mailDefaultSplitId ?? null,
+    hiddenSplitIds: emailAccount?.mailHiddenSplitIds ?? [],
     setup: emailAccount?.mailSetup ?? MailSetupState.DONE,
     splits: ensureAllMailSplit(emailAccount?.mailSplits ?? []),
   };

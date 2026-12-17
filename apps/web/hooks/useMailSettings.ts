@@ -14,6 +14,7 @@ const mailSettingsSchema = z.object({
   bundleInbox: z.boolean(),
   groupBySender: z.boolean(),
   defaultSplitId: z.string().nullable(),
+  hiddenSplitIds: z.array(z.string()),
   setup: z.enum(MailSetupState),
   splits: z.array(
     z.object({

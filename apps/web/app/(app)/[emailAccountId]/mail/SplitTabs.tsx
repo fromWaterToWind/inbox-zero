@@ -48,6 +48,9 @@ export type SplitTabsProps = {
   onOpenAllSettings?: () => void;
   /** Offered only while inbox bundling is on. */
   onToggleBundle?: (splitId: string, bundleInInbox: boolean) => void;
+  /** Fork: tabs hidden from the bar, and hiding or showing one. */
+  hiddenSplits?: { id: string; name: string }[];
+  onToggleHidden?: (splitId: string, hidden: boolean) => void;
   /** Receives every reorderable split id in its new order. */
   onReorder?: (ids: string[]) => void;
   onNewSplit: () => void;
@@ -68,6 +71,8 @@ export function SplitTabs({
   allSplitId,
   onOpenAllSettings,
   onToggleBundle,
+  hiddenSplits,
+  onToggleHidden,
   onReorder,
   onNewSplit,
   canCreateSplits,
@@ -345,6 +350,13 @@ export function SplitTabs({
                         <Trans>Bundle in All</Trans>
                       </ContextMenuCheckboxItem>
                     )}
+                    {onToggleHidden && (
+                      <HiddenTabMenuItems
+                        splitId={split.id}
+                        hiddenSplits={hiddenSplits ?? []}
+                        onToggleHidden={onToggleHidden}
+                      />
+                    )}
                     {split.deletable && (
                       <ContextMenuItem
                         className="text-destructive focus:text-destructive"
@@ -486,4 +498,31 @@ function edgeFadeMask(hidden: { start: boolean; end: boolean }) {
   const start = hidden.start ? "transparent" : "#000";
   const end = hidden.end ? "transparent" : "#000";
   return `linear-gradient(to right, ${start}, #000 ${EDGE_FADE_PX}px, #000 calc(100% - ${EDGE_FADE_PX}px), ${end})`;
+}
+
+// Fork: hide this tab, or show one the user hid earlier.
+function HiddenTabMenuItems({
+  splitId,
+  hiddenSplits,
+  onToggleHidden,
+}: {
+  splitId: string;
+  hiddenSplits: { id: string; name: string }[];
+  onToggleHidden: (splitId: string, hidden: boolean) => void;
+}) {
+  return (
+    <>
+      <ContextMenuItem onSelect={() => onToggleHidden(splitId, true)}>
+        <Trans>Hide tab</Trans>
+      </ContextMenuItem>
+      {hiddenSplits.map((hidden) => (
+        <ContextMenuItem
+          key={hidden.id}
+          onSelect={() => onToggleHidden(hidden.id, false)}
+        >
+          <Trans>Show “{hidden.name}” again</Trans>
+        </ContextMenuItem>
+      ))}
+    </>
+  );
 }

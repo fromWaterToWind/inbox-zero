@@ -1,5 +1,6 @@
 "use client";
 
+import { partitionHiddenSplits } from "@/utils/split-inbox/hidden-splits";
 import { arrowScrollsOpenMail } from "./arrow-navigation";
 import type { ListThread } from "./types";
 
@@ -422,7 +423,7 @@ export function MailShell() {
     [settings?.splits, userLabels],
   );
 
-  const splits = useMemo(() => {
+  const tabSplits = useMemo(() => {
     // Stored names stay as the user saved them; only the tabs the app adds
     // itself are translated.
     const getDisplayName = (split: MailSplit) => {
@@ -459,6 +460,16 @@ export function MailShell() {
         combinedLabelSplits.some((portable) => portable.id === split.id),
     );
   }, [settings?.splits, isAllAccounts, combinedLabelSplits, isGoogle, t]);
+  // Fork: tabs the user hid. The combined view of all accounts shows them all.
+  const hiddenSplitIds = settings?.hiddenSplitIds;
+  const { visible: splits, hidden: hiddenSplits } = useMemo(
+    () =>
+      partitionHiddenSplits(
+        tabSplits,
+        isAllAccounts ? [] : (hiddenSplitIds ?? []),
+      ),
+    [tabSplits, isAllAccounts, hiddenSplitIds],
+  );
   const splitTabs = useMemo(
     () =>
       splits.map((split) => ({
@@ -2355,6 +2366,7 @@ export function MailShell() {
                   <MailSplitTabs
                     leading={selectAllCheckbox}
                     splits={splitTabs}
+                    hiddenSplits={hiddenSplits}
                     activeSplitId={displayedActiveSplitId}
                     onSelectSplit={setActiveSplitId}
                     allSplitId={allSplitId}
