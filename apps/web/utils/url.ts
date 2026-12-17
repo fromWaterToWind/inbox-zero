@@ -1,4 +1,5 @@
 import { extractDomainFromEmail } from "@/utils/email";
+import { prefixPath } from "@/utils/path";
 
 export function createSearchParams(params: Record<string, unknown>) {
   const searchParams = new URLSearchParams();
@@ -250,6 +251,16 @@ const OPEN_IN_MAILBOX_LABELS: Record<string, string> = {
 export function getOpenInMailboxLabel(provider?: string | null) {
   if (!provider) return null;
   return OPEN_IN_MAILBOX_LABELS[provider] ?? null;
+}
+
+// Fork: open an address's mails in the app's own mail view instead of Gmail.
+export function getInAppEmailSearchUrl(
+  emailAccountId: string,
+  address: string,
+  field: SearchField = "from",
+) {
+  const query = encodeURIComponent(`${field}:${address}`);
+  return prefixPath(emailAccountId, `/mail?q=${query}`);
 }
 
 export function getEmailSearchUrl(

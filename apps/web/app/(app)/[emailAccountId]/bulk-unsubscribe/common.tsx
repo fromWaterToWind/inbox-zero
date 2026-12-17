@@ -15,12 +15,14 @@ import {
   ChevronUpIcon,
   ExternalLinkIcon,
   EyeIcon,
+  InfoIcon,
   MoreHorizontalIcon,
   TagIcon,
   ThumbsUpIcon,
   TrashIcon,
 } from "lucide-react";
 import { type PostHog, usePostHog } from "posthog-js/react";
+import { useMarkInfoSenders } from "@/app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders";
 import type { UserResponse } from "@/app/api/user/me/route";
 import { Button } from "@/components/ui/button";
 import { ButtonLoader } from "@/components/Loading";
@@ -409,6 +411,10 @@ export function MoreDropdown<T extends Row>({
     posthog,
     emailAccountId,
   });
+  const { onMarkInfo, isMarkingInfo } = useMarkInfoSenders({
+    emailAccountId,
+    mutate,
+  });
   const { onBulkAutoArchive } = useBulkAutoArchive({
     hasUnsubscribeAccess: hasUnsubscribeAccess ?? false,
     mutate,
@@ -563,6 +569,17 @@ export function MoreDropdown<T extends Row>({
             )}
             <span>
               <Trans>Archive existing emails</Trans>
+            </span>
+          </DropdownMenuItem>
+
+          <DropdownMenuItem onClick={() => onMarkInfo([item])}>
+            {isMarkingInfo ? (
+              <ButtonLoader />
+            ) : (
+              <InfoIcon className="mr-2 size-4" />
+            )}
+            <span>
+              <Trans>Info: delete after 14 days</Trans>
             </span>
           </DropdownMenuItem>
 

@@ -16,6 +16,7 @@ Grundsatz: Alles, was automatisch passiert, ist in Inbox Zero selbst einstellbar
 | fertig | ⌫ und Entf löschen Mails (nur aus der Liste oder ohne Fokus) | – |
 | fertig | ↓/↑ wechseln die Mail auch bei offener Vorschau; nur mit Fokus in der Mail scrollen sie | – |
 | fertig | Neue Mails abrufen alle X Minuten (Einstellung) + Abruf-Button mit Uhrzeit des letzten Abrufs oben in der Mail-Liste; der Takt ruft jede Minute `/api/cron/mail-polling` auf, weil die Regeln nur in einer Anfrage laufen | Helfer `melder` (Ersatz für Googles Pub/Sub) |
+| fertig | Absenderliste: „Info – nach 14 Tagen löschen“ je Absender oder für die Auswahl. Trägt den Absender in die Regel „Info – 14 Tage“ ein (Label Info, Löschen 14 Tage nach Eingang, ohne KI) und löscht seine Mails, die schon älter als 14 Tage sind. Absender-Links in Analytics und Kategorien öffnen die Mails in der App statt in Gmail | – |
 | fertig | Lexware: Regel „Lexware“ leitet per normaler Weiterleiten-Aktion an die Lexware-Belegadresse weiter (Einrichtung, kein Code) | Helfer `lexware` |
 | offen | Info-Symbol in der Kopfzeile mit allen laufenden Jobs (Scan, Analytics-Nachladen) und Fortschritt | Vorschalt-Server + Scan-Symbol |
 | offen | Reiter „Wartet auf Antwort“ (Awaiting Reply, überfällige aus Follow-up markiert) | – |

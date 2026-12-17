@@ -1,4 +1,8 @@
 import chunk from "lodash/chunk";
+import {
+  getTrashCutoffDate,
+  type TrashFromSendersOptions,
+} from "@/utils/email/sender-trash-age";
 import type { ProviderMailboxSearch } from "@/utils/email/types";
 import type { LocalMailSyncRequest } from "@/utils/actions/local-mail-sync.validation";
 import type { LocalMailSyncResponse } from "@/utils/email/local-mail-sync-types";
@@ -2747,12 +2751,14 @@ export class OutlookProvider implements EmailProvider {
     fromEmails: string[],
     ownerEmail: string,
     emailAccountId: string,
+    options?: TrashFromSendersOptions,
   ): Promise<void> {
     await moveMessagesForSenders({
       client: this.client,
       senders: fromEmails,
       destinationId: "deleteditems",
       action: "trash",
+      receivedBefore: getTrashCutoffDate(options, new Date()),
       ownerEmail,
       emailAccountId,
       logger: this.logger,

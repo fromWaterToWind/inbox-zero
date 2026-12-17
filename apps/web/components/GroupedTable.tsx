@@ -43,7 +43,7 @@ import {
   useArchiveSenderStatus,
   useArchiveSenderQueueActions,
 } from "@/store/archive-sender-queue";
-import { getEmailUrl, getGmailSearchUrl } from "@/utils/url";
+import { getEmailUrl, getInAppEmailSearchUrl } from "@/utils/url";
 import { MessageText } from "@/components/Typography";
 import { CreateCategoryDialog } from "@/app/(app)/[emailAccountId]/smart-categories/CreateCategoryButton";
 import {
@@ -133,8 +133,7 @@ export function GroupedTable({
         accessorKey: "address",
         cell: ({ row }) => (
           <Link
-            href={getGmailSearchUrl(row.original.address, userEmail)}
-            target="_blank"
+            href={getInAppEmailSearchUrl(emailAccountId, row.original.address)}
             className="hover:underline"
           >
             <div className="flex items-center justify-between">
@@ -187,7 +186,7 @@ export function GroupedTable({
         ),
       },
     ],
-    [categories, userEmail, emailAccountId, t],
+    [categories, emailAccountId, t],
   );
 
   const table = useReactTable({

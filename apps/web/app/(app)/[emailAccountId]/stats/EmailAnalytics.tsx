@@ -8,7 +8,7 @@ import type { SendersResponse } from "@/app/api/user/stats/senders/route";
 import { LoadingContent } from "@/components/LoadingContent";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getDateRangeParams } from "@/app/(app)/[emailAccountId]/stats/params";
-import { createSearchParams, getEmailSearchUrl } from "@/utils/url";
+import { createSearchParams, getInAppEmailSearchUrl } from "@/utils/url";
 import { useAccount } from "@/providers/EmailAccountProvider";
 import { BarListCard } from "@/app/(app)/[emailAccountId]/stats/BarListCard";
 import { Mail, Send } from "lucide-react";
@@ -18,7 +18,7 @@ export function EmailAnalytics(props: {
   refreshInterval: number;
 }) {
   const { t } = useLingui();
-  const { provider, userEmail } = useAccount();
+  const { emailAccountId } = useAccount();
 
   const params = getDateRangeParams(props.dateRange);
 
@@ -43,16 +43,14 @@ export function EmailAnalytics(props: {
   function formatEmailItem(item: { name: string; value: number }) {
     return {
       ...item,
-      href: getEmailSearchUrl(item.name, userEmail, provider),
-      target: "_blank",
+      href: getInAppEmailSearchUrl(emailAccountId, item.name),
     };
   }
 
   function formatRecipientItem(item: { name: string; value: number }) {
     return {
       ...item,
-      href: getEmailSearchUrl(item.name, userEmail, provider, "to"),
-      target: "_blank",
+      href: getInAppEmailSearchUrl(emailAccountId, item.name, "to"),
     };
   }
 

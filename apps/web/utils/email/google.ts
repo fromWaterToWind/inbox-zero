@@ -1,4 +1,8 @@
 import type { ProviderMailboxSearch } from "@/utils/email/types";
+import {
+  getGmailSenderTrashQuery,
+  type TrashFromSendersOptions,
+} from "@/utils/email/sender-trash-age";
 import { getBatchWithRetry } from "@/utils/gmail/batch-with-retry";
 import { getCompleteGmailThread } from "@/utils/gmail/thread";
 import type { LocalMailSyncRequest } from "@/utils/actions/local-mail-sync.validation";
@@ -786,6 +790,7 @@ export class GmailProvider implements EmailProvider {
     senders: string[],
     ownerEmail: string,
     emailAccountId: string,
+    options?: TrashFromSendersOptions,
   ): Promise<void> {
     const log = this.logger.with({
       action: "bulkTrashFromSenders",
@@ -812,7 +817,7 @@ export class GmailProvider implements EmailProvider {
           const { messages, nextPageToken: token } = await getMessages(
             this.client,
             {
-              query: `from:${sender}`,
+              query: getGmailSenderTrashQuery(sender, options),
               maxResults: 500,
               pageToken: nextPageToken,
             },
@@ -928,8 +933,14 @@ export class GmailProvider implements EmailProvider {
     fromEmails: string[],
     ownerEmail: string,
     emailAccountId: string,
+    options?: TrashFromSendersOptions,
   ): Promise<void> {
-    await this.trashThreadsFromSenders(fromEmails, ownerEmail, emailAccountId);
+    await this.trashThreadsFromSenders(
+      fromEmails,
+      ownerEmail,
+      emailAccountId,
+      options,
+    );
   }
 
   async trashThread(

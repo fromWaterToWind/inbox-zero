@@ -69,7 +69,7 @@ type BulkOperationMessages = {
   errorMessage: (count: number) => string;
 };
 
-function formatSenderNames<T extends Row>(items: T[]): string {
+export function formatSenderNames(items: { name: string }[]): string {
   const names = items.map((item) => item.name);
   return names.length > 3
     ? `${names.slice(0, 3).join(", ")}...`
@@ -1412,7 +1412,7 @@ async function refreshPremium(
   }
 }
 
-function getBulkActionErrorMessage(error: unknown, fallback: string) {
+export function getBulkActionErrorMessage(error: unknown, fallback: string) {
   if (error instanceof Error) return error.message;
 
   if (

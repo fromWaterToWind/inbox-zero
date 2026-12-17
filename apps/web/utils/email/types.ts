@@ -14,6 +14,7 @@ import type { DraftAttachmentMetadata } from "@/utils/actions/draft-attachments.
 import type { DraftMessageUploadPart } from "@/utils/email/draft-attachment-upload";
 import type { EmailContact } from "@/utils/email/contact";
 import type { SendAsAddress } from "@/utils/email/send-as";
+import type { TrashFromSendersOptions } from "@/utils/email/sender-trash-age";
 import type {
   LabelVisibility,
   MessageVisibility,
@@ -211,6 +212,7 @@ export interface EmailProvider {
     fromEmails: string[],
     ownerEmail: string,
     emailAccountId: string,
+    options?: TrashFromSendersOptions,
   ): Promise<void>;
   checkIfReplySent(senderEmail: string): Promise<boolean>;
   /** Exact message count, including drafts. Folder and label scopes intersect. */

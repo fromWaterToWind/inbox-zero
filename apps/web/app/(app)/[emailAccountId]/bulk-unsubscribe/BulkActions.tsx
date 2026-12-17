@@ -4,6 +4,7 @@ import { usePostHog } from "posthog-js/react";
 import {
   ArchiveIcon,
   ArchiveRestoreIcon,
+  InfoIcon,
   Loader2Icon,
   MailXIcon,
   MoreHorizontalIcon,
@@ -12,6 +13,7 @@ import {
   Undo2Icon,
   XIcon,
 } from "lucide-react";
+import { useMarkInfoSenders } from "@/app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders";
 import { motion, AnimatePresence } from "framer-motion";
 import type { DateRange } from "react-day-picker";
 import {
@@ -174,6 +176,11 @@ export function BulkActions({
     emailAccountId,
   });
 
+  const { onMarkInfo, isMarkingInfo } = useMarkInfoSenders({
+    emailAccountId,
+    mutate,
+  });
+
   const getSelectedValues = () =>
     Array.from(selected.entries())
       .filter(([, value]) => value)
@@ -303,6 +310,13 @@ export function BulkActions({
                     >
                       <ArchiveRestoreIcon className="mr-2 size-4" />
                       <Trans>Auto-archive future emails</Trans>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      disabled={isMarkingInfo}
+                      onClick={() => onMarkInfo(getSelectedValues())}
+                    >
+                      <InfoIcon className="mr-2 size-4" />
+                      <Trans>Info: delete after 14 days</Trans>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem

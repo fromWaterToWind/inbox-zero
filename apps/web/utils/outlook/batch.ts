@@ -347,6 +347,7 @@ export async function moveMessagesForSenders({
   senders,
   destinationId,
   action,
+  receivedBefore,
   ownerEmail,
   emailAccountId,
   continueOnError = true,
@@ -356,6 +357,8 @@ export async function moveMessagesForSenders({
   senders: string[];
   destinationId: string;
   action: "archive" | "trash";
+  /** Fork: only move messages received before this time. */
+  receivedBefore?: Date;
   ownerEmail: string;
   emailAccountId: string;
   continueOnError?: boolean;
@@ -388,9 +391,12 @@ export async function moveMessagesForSenders({
     if (!sender) continue;
 
     const fromFilter = `from/emailAddress/address eq '${escapeODataString(sender)}'`;
-    const filterExpression = inboxFolderId
+    const folderFilter = inboxFolderId
       ? `${fromFilter} and parentFolderId eq '${escapeODataString(inboxFolderId)}'`
       : fromFilter;
+    const filterExpression = receivedBefore
+      ? `${folderFilter} and receivedDateTime lt ${receivedBefore.toISOString()}`
+      : folderFilter;
 
     // Graph's nextLink for /me/messages is offset-based ($skip). Archiving
     // removes messages from the inbox-filtered set, so moving while paging
