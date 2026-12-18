@@ -612,8 +612,8 @@ msgid "{name} (custom)"
 msgstr "{name} (personnalisé)"
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
-msgid "{names} marked as info, older emails are being deleted in the background"
-msgstr ""
+#~ msgid "{names} marked as info, older emails are being deleted in the background"
+#~ msgstr ""
 
 #: app/(app)/[emailAccountId]/calendars/BookingLinkFields.tsx
 msgid "{option} min"
@@ -3951,8 +3951,8 @@ msgid "Could not load the draft's attachments."
 msgstr "Impossible de charger les pièces jointes du brouillon."
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
-msgid "Could not mark as info"
-msgstr ""
+#~ msgid "Could not mark as info"
+#~ msgstr ""
 
 #: components/assistant-chat/tools.tsx
 msgid "Could not move these emails to trash."
@@ -3977,6 +3977,10 @@ msgstr "Impossible de retirer la pièce jointe."
 
 #: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
 msgid "Could not save"
+msgstr ""
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules.ts
+msgid "Could not save that"
 msgstr ""
 
 #: app/(app)/[emailAccountId]/compose/compose-error-messages.ts
@@ -4461,6 +4465,11 @@ msgstr "Supprimer /{0}"
 msgid "Delete /{0}? This cannot be undone."
 msgstr "Supprimer /{0} ? Cette action est irréversible."
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/BulkActions.tsx
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/SenderRuleSwitches.tsx
+msgid "Delete 14 days after arrival"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/settings/DeleteSection.tsx
 msgid "Delete account"
 msgstr "Supprimer le compte"
@@ -4497,6 +4506,10 @@ msgstr "Supprimer le commentaire"
 #: components/assistant-chat/tools.tsx
 msgid "Delete drafts"
 msgstr "Supprimer les brouillons"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules.ts
+msgid "Delete emails from {names} 14 days after they arrive? Older ones are deleted now (trash)."
+msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/knowledge/KnowledgeBase.tsx
 msgid "Delete Knowledge Base Entry"
@@ -4549,6 +4562,10 @@ msgstr "Supprimer ton compte Inbox Zero ?"
 #: components/BulkArchiveCards.tsx
 msgid "Deleted"
 msgstr "Supprimé"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/SenderRuleSwitches.tsx
+msgid "Deleted 14 days after arrival. Click to undo."
+msgstr ""
 
 #: components/assistant-chat/tools.tsx
 msgid "Deleted drafts"
@@ -7426,6 +7443,10 @@ msgstr "Dans la boîte de réception"
 msgid "In message list"
 msgstr "Dans la liste des messages"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/SenderRuleSwitches.tsx
+msgid "In the digest, not in the inbox. Click to undo."
+msgstr ""
+
 #: app/(app)/[emailAccountId]/calendars/BookingLinksSection.tsx
 msgid "Inactive"
 msgstr "Inactif"
@@ -7517,8 +7538,8 @@ msgstr "Influenceur"
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/BulkActions.tsx
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/common.tsx
-msgid "Info: delete after 14 days"
-msgstr ""
+#~ msgid "Info: delete after 14 days"
+#~ msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/settings/DraftKnowledgeSetting.tsx
 msgid "Information the assistant uses when writing replies."
@@ -8683,8 +8704,8 @@ msgid "Marketing emails and newsletters you likely don't need"
 msgstr "E-mails marketing et newsletters dont tu n'as probablement pas besoin"
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
-msgid "Marking {names} as info..."
-msgstr ""
+#~ msgid "Marking {names} as info..."
+#~ msgstr ""
 
 #: components/assistant-chat/tools.tsx
 msgid "Marking emails as read"
@@ -11548,6 +11569,10 @@ msgstr "Économise jusqu'à 20 %"
 msgid "Saved"
 msgstr "Enregistré"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules.ts
+msgid "Saved for {names}"
+msgstr ""
+
 #: components/assistant-chat/tools.tsx
 msgid "Saved for future conversations"
 msgstr "Enregistré pour les prochaines conversations"
@@ -11570,6 +11595,7 @@ msgstr "Enregistrement du souvenir..."
 
 #: app/(app)/[emailAccountId]/assistant/settings/PersonalSignatureSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/ProactiveUpdatesSetting.tsx
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules.ts
 #: components/assistant-chat/tools.tsx
 #: components/BulkArchiveCards.tsx
 msgid "Saving..."
@@ -12007,6 +12033,11 @@ msgstr "Envoyer dans un canal public ?"
 #: components/voice/VoiceOverlay.tsx
 msgid "Send to chat"
 msgstr "Envoyer dans le chat"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/BulkActions.tsx
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/SenderRuleSwitches.tsx
+msgid "Send to the digest instead of the inbox"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/integrations/RequestAccessDialog.tsx
 msgid "Send us an email to request a new integration."
@@ -13727,8 +13758,8 @@ msgid "Trashing emails"
 msgstr "Mise à la corbeille des e-mails"
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
-msgid "Treat {names} as info? New emails are deleted 14 days after they arrive, older ones are deleted now."
-msgstr ""
+#~ msgid "Treat {names} as info? New emails are deleted 14 days after they arrive, older ones are deleted now."
+#~ msgstr ""
 
 #: lib/shortcuts/registry.ts
 msgid "Triage"

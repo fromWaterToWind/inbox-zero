@@ -1,4 +1,4 @@
-// Fork: the From list of the "Info – 14 Tage" rule.
+// Fork: the From list ("a@x.de | b@y.de") of the sender-list rules.
 import { splitEmailPatterns } from "@/utils/rule/email-from-pattern";
 
 export function addSendersToFromPattern(
@@ -15,4 +15,15 @@ export function addSendersToFromPattern(
   }
 
   return patterns.join(" | ");
+}
+
+export function removeSendersFromFromPattern(
+  existing: string | null | undefined,
+  senders: string[],
+): string {
+  const removed = new Set(senders.map((s) => s.trim().toLowerCase()));
+  const patterns = existing ? splitEmailPatterns(existing) : [];
+  return patterns
+    .filter((pattern) => !removed.has(pattern.toLowerCase()))
+    .join(" | ");
 }

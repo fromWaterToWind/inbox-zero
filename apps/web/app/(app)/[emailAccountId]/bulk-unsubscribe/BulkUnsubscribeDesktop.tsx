@@ -1,5 +1,6 @@
 "use client";
 
+import { SenderRuleSwitches } from "./SenderRuleSwitches";
 import type React from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import {
@@ -195,6 +196,10 @@ export function BulkUnsubscribeRowDesktop({
       </TableCell>
       <TableCell className="w-auto sm:w-[300px] p-1" data-cell="actions">
         <div className="flex justify-end items-center gap-1">
+          <SenderRuleSwitches
+            sender={item.name}
+            emailAccountId={emailAccountId}
+          />
           <ActionCell
             item={item}
             hasUnsubscribeAccess={hasUnsubscribeAccess}

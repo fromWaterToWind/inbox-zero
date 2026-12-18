@@ -4,7 +4,8 @@ import { usePostHog } from "posthog-js/react";
 import {
   ArchiveIcon,
   ArchiveRestoreIcon,
-  InfoIcon,
+  NewspaperIcon,
+  TimerIcon,
   Loader2Icon,
   MailXIcon,
   MoreHorizontalIcon,
@@ -13,7 +14,7 @@ import {
   Undo2Icon,
   XIcon,
 } from "lucide-react";
-import { useMarkInfoSenders } from "@/app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders";
+import { useChangeSenderRules } from "@/app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules";
 import { motion, AnimatePresence } from "framer-motion";
 import type { DateRange } from "react-day-picker";
 import {
@@ -176,10 +177,8 @@ export function BulkActions({
     emailAccountId,
   });
 
-  const { onMarkInfo, isMarkingInfo } = useMarkInfoSenders({
-    emailAccountId,
-    mutate,
-  });
+  const { changeSenderRules, isChanging: isChangingSenderRules } =
+    useChangeSenderRules({ emailAccountId });
 
   const getSelectedValues = () =>
     Array.from(selected.entries())
@@ -312,11 +311,24 @@ export function BulkActions({
                       <Trans>Auto-archive future emails</Trans>
                     </DropdownMenuItem>
                     <DropdownMenuItem
-                      disabled={isMarkingInfo}
-                      onClick={() => onMarkInfo(getSelectedValues())}
+                      disabled={isChangingSenderRules}
+                      onClick={() =>
+                        changeSenderRules(getSelectedValues(), { digest: true })
+                      }
                     >
-                      <InfoIcon className="mr-2 size-4" />
-                      <Trans>Info: delete after 14 days</Trans>
+                      <NewspaperIcon className="mr-2 size-4" />
+                      <Trans>Send to the digest instead of the inbox</Trans>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      disabled={isChangingSenderRules}
+                      onClick={() =>
+                        changeSenderRules(getSelectedValues(), {
+                          deleteAfter14Days: true,
+                        })
+                      }
+                    >
+                      <TimerIcon className="mr-2 size-4" />
+                      <Trans>Delete 14 days after arrival</Trans>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem

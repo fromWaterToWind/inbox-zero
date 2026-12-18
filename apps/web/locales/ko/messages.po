@@ -612,8 +612,8 @@ msgid "{name} (custom)"
 msgstr "{name} (사용자 지정)"
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
-msgid "{names} marked as info, older emails are being deleted in the background"
-msgstr ""
+#~ msgid "{names} marked as info, older emails are being deleted in the background"
+#~ msgstr ""
 
 #: app/(app)/[emailAccountId]/calendars/BookingLinkFields.tsx
 msgid "{option} min"
@@ -3951,8 +3951,8 @@ msgid "Could not load the draft's attachments."
 msgstr "초안의 첨부 파일을 불러오지 못했어요."
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
-msgid "Could not mark as info"
-msgstr ""
+#~ msgid "Could not mark as info"
+#~ msgstr ""
 
 #: components/assistant-chat/tools.tsx
 msgid "Could not move these emails to trash."
@@ -3977,6 +3977,10 @@ msgstr "첨부 파일을 제거하지 못했어요."
 
 #: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
 msgid "Could not save"
+msgstr ""
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules.ts
+msgid "Could not save that"
 msgstr ""
 
 #: app/(app)/[emailAccountId]/compose/compose-error-messages.ts
@@ -4461,6 +4465,11 @@ msgstr "/{0} 삭제"
 msgid "Delete /{0}? This cannot be undone."
 msgstr "/{0}을(를) 삭제할까요? 이 작업은 되돌릴 수 없어요."
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/BulkActions.tsx
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/SenderRuleSwitches.tsx
+msgid "Delete 14 days after arrival"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/settings/DeleteSection.tsx
 msgid "Delete account"
 msgstr "계정 삭제"
@@ -4497,6 +4506,10 @@ msgstr "댓글 삭제"
 #: components/assistant-chat/tools.tsx
 msgid "Delete drafts"
 msgstr "초안 삭제"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules.ts
+msgid "Delete emails from {names} 14 days after they arrive? Older ones are deleted now (trash)."
+msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/knowledge/KnowledgeBase.tsx
 msgid "Delete Knowledge Base Entry"
@@ -4549,6 +4562,10 @@ msgstr "Inbox Zero 계정을 삭제할까요?"
 #: components/BulkArchiveCards.tsx
 msgid "Deleted"
 msgstr "삭제됨"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/SenderRuleSwitches.tsx
+msgid "Deleted 14 days after arrival. Click to undo."
+msgstr ""
 
 #: components/assistant-chat/tools.tsx
 msgid "Deleted drafts"
@@ -7426,6 +7443,10 @@ msgstr "받은편지함에 있음"
 msgid "In message list"
 msgstr "메시지 목록에 있음"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/SenderRuleSwitches.tsx
+msgid "In the digest, not in the inbox. Click to undo."
+msgstr ""
+
 #: app/(app)/[emailAccountId]/calendars/BookingLinksSection.tsx
 msgid "Inactive"
 msgstr "비활성"
@@ -7517,8 +7538,8 @@ msgstr "인플루언서"
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/BulkActions.tsx
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/common.tsx
-msgid "Info: delete after 14 days"
-msgstr ""
+#~ msgid "Info: delete after 14 days"
+#~ msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/settings/DraftKnowledgeSetting.tsx
 msgid "Information the assistant uses when writing replies."
@@ -8683,8 +8704,8 @@ msgid "Marketing emails and newsletters you likely don't need"
 msgstr "필요하지 않을 가능성이 높은 마케팅 이메일과 뉴스레터"
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
-msgid "Marking {names} as info..."
-msgstr ""
+#~ msgid "Marking {names} as info..."
+#~ msgstr ""
 
 #: components/assistant-chat/tools.tsx
 msgid "Marking emails as read"
@@ -11548,6 +11569,10 @@ msgstr "최대 20% 할인"
 msgid "Saved"
 msgstr "저장됨"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules.ts
+msgid "Saved for {names}"
+msgstr ""
+
 #: components/assistant-chat/tools.tsx
 msgid "Saved for future conversations"
 msgstr "이후 대화를 위해 저장됨"
@@ -11570,6 +11595,7 @@ msgstr "메모리 저장 중..."
 
 #: app/(app)/[emailAccountId]/assistant/settings/PersonalSignatureSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/ProactiveUpdatesSetting.tsx
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules.ts
 #: components/assistant-chat/tools.tsx
 #: components/BulkArchiveCards.tsx
 msgid "Saving..."
@@ -12007,6 +12033,11 @@ msgstr "공개 채널로 보낼까요?"
 #: components/voice/VoiceOverlay.tsx
 msgid "Send to chat"
 msgstr "채팅으로 보내기"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/BulkActions.tsx
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/SenderRuleSwitches.tsx
+msgid "Send to the digest instead of the inbox"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/integrations/RequestAccessDialog.tsx
 msgid "Send us an email to request a new integration."
@@ -13727,8 +13758,8 @@ msgid "Trashing emails"
 msgstr "이메일을 휴지통으로 옮기는 중"
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
-msgid "Treat {names} as info? New emails are deleted 14 days after they arrive, older ones are deleted now."
-msgstr ""
+#~ msgid "Treat {names} as info? New emails are deleted 14 days after they arrive, older ones are deleted now."
+#~ msgstr ""
 
 #: lib/shortcuts/registry.ts
 msgid "Triage"
