@@ -1,3 +1,4 @@
+import { formatCorrectionExamples } from "@/utils/rule/correction-examples";
 import { z } from "zod";
 import type { EmailAccountWithAI } from "@/utils/llms/types";
 import { stringifyEmail } from "@/utils/stringify-email";
@@ -443,7 +444,16 @@ function joinLogValues(values: (string | null | undefined)[]) {
 function formatClassificationFeedback(
   feedback: ClassificationFeedbackItem[] | null | undefined,
 ): string {
-  if (!feedback?.length) return "";
+  const ownSender = (feedback ?? []).filter((entry) => !entry.fromOtherSender);
+  const examples = formatCorrectionExamples(
+    (feedback ?? []).filter((entry) => entry.fromOtherSender),
+  );
+  const own = formatSenderFeedback(ownSender);
+  return [own, examples].filter(Boolean).join("\n\n");
+}
+
+function formatSenderFeedback(feedback: ClassificationFeedbackItem[]): string {
+  if (!feedback.length) return "";
 
   const lines = feedback.map((entry) => {
     const subject = entry.subject

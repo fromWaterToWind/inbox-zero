@@ -7,6 +7,10 @@ import type { Logger } from "@/utils/logger";
 import type { EmailProvider } from "@/utils/email/types";
 import { isDuplicateError } from "@/utils/prisma-helpers";
 import { truncate } from "@/utils/string";
+import {
+  type CorrectionRow,
+  pickCorrectionExamples,
+} from "@/utils/rule/correction-examples";
 
 const MAX_FEEDBACK_FOR_PROMPT = 10;
 
@@ -14,6 +18,8 @@ export type ClassificationFeedbackItem = {
   subject: string | null;
   ruleName: string;
   eventType: "LABEL_ADDED" | "LABEL_REMOVED";
+  /** Fork: a correction of another sender's mail (correction-examples.ts). */
+  fromOtherSender?: boolean;
 };
 
 export async function saveClassificationFeedback({
@@ -119,19 +125,60 @@ export async function getClassificationFeedback({
     },
   });
 
-  if (!feedback?.length) return null;
+  const examples = await getCorrectionExamples({
+    emailAccountId,
+    senderEmail,
+  });
+  if (!feedback.length && !examples.length) return null;
 
   const subjects = await fetchSubjectsForFeedback(
-    feedback.map((f) => f.messageId),
+    [...feedback.map((f) => f.messageId), ...examples.map((e) => e.messageId)],
     provider,
     logger,
   );
 
-  return feedback.map((entry) => ({
-    subject: subjects.get(entry.messageId) ?? null,
-    ruleName: entry.rule?.name ?? "Unknown",
-    eventType: entry.eventType,
-  }));
+  return [
+    ...feedback.map((entry) => ({
+      subject: subjects.get(entry.messageId) ?? null,
+      ruleName: entry.rule?.name ?? "Unknown",
+      eventType: entry.eventType,
+    })),
+    ...examples.map((example) => ({
+      subject: subjects.get(example.messageId) ?? null,
+      ruleName: example.ruleName,
+      eventType: "LABEL_ADDED" as const,
+      fromOtherSender: true,
+    })),
+  ];
+}
+
+const CORRECTION_ROWS_TO_SCAN = 60;
+
+async function getCorrectionExamples({
+  emailAccountId,
+  senderEmail,
+}: {
+  emailAccountId: string;
+  senderEmail: string;
+}): Promise<CorrectionRow[]> {
+  const rows = await prisma.classificationFeedback.findMany({
+    where: {
+      emailAccountId,
+      eventType: "LABEL_ADDED",
+      rule: { enabled: true },
+    },
+    orderBy: { createdAt: "desc" },
+    take: CORRECTION_ROWS_TO_SCAN,
+    select: { messageId: true, sender: true, rule: { select: { name: true } } },
+  });
+  return pickCorrectionExamples(
+    rows.map((row) => ({
+      messageId: row.messageId,
+      sender: row.sender,
+      ruleName: row.rule?.name ?? "Unknown",
+    })),
+    senderEmail,
+  );
 }
 
 export async function findRuleByLabelId({

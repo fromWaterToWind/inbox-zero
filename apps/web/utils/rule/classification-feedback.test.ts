@@ -111,7 +111,9 @@ describe("getClassificationFeedback", () => {
   });
 
   it("returns structured items with subjects from batch fetch", async () => {
-    vi.mocked(prisma.classificationFeedback.findMany).mockResolvedValue([
+    // Second call: correction examples from other senders (none here).
+    vi.mocked(prisma.classificationFeedback.findMany).mockResolvedValue([]);
+    vi.mocked(prisma.classificationFeedback.findMany).mockResolvedValueOnce([
       {
         messageId: "msg-1",
         eventType: ClassificationFeedbackEventType.LABEL_ADDED,
@@ -153,7 +155,9 @@ describe("getClassificationFeedback", () => {
   });
 
   it("returns null subject for LABEL_REMOVED events with missing messages", async () => {
-    vi.mocked(prisma.classificationFeedback.findMany).mockResolvedValue([
+    // Second call: correction examples from other senders (none here).
+    vi.mocked(prisma.classificationFeedback.findMany).mockResolvedValue([]);
+    vi.mocked(prisma.classificationFeedback.findMany).mockResolvedValueOnce([
       {
         messageId: "msg-1",
         eventType: ClassificationFeedbackEventType.LABEL_REMOVED,
@@ -178,7 +182,9 @@ describe("getClassificationFeedback", () => {
   });
 
   it("handles batch fetch failure gracefully", async () => {
-    vi.mocked(prisma.classificationFeedback.findMany).mockResolvedValue([
+    // Second call: correction examples from other senders (none here).
+    vi.mocked(prisma.classificationFeedback.findMany).mockResolvedValue([]);
+    vi.mocked(prisma.classificationFeedback.findMany).mockResolvedValueOnce([
       {
         messageId: "msg-1",
         eventType: ClassificationFeedbackEventType.LABEL_ADDED,
