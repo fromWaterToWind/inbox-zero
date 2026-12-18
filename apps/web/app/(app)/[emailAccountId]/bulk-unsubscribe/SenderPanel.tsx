@@ -3,7 +3,7 @@
 import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
 import type React from "react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { msg } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ArrowLeftIcon } from "lucide-react";
@@ -18,6 +18,8 @@ import type { NewsletterFilterType } from "@/app/(app)/[emailAccountId]/bulk-uns
 import { isUnsubscribeSuggestion } from "@/app/(app)/[emailAccountId]/bulk-unsubscribe/suggestions";
 import type { UserResponse } from "@/app/api/user/me/route";
 import { ThreadList } from "@/app/(app)/[emailAccountId]/mail/ThreadList";
+import { useMailThreads } from "@/app/(app)/[emailAccountId]/mail/use-mail-threads";
+import { useOptionalMailClient } from "@inboxzero/mail-react/MailEngineProvider";
 import type { ThreadsListResponse } from "@/app/api/threads/route";
 import { ThreadContent } from "@/components/EmailViewer";
 import { LoadingContent } from "@/components/LoadingContent";
@@ -268,20 +270,55 @@ function EmailsChart({
   );
 }
 
-function SenderEmails({
-  fromEmail,
-  type,
-  refreshInterval,
-  onOpenThread,
-}: {
+type SenderEmailsProps = {
   fromEmail: string;
   type?: "all";
   refreshInterval?: number;
   onOpenThread: (threadId: string) => void;
-}) {
-  const { t } = useLingui();
-  const { userEmail } = useAccount();
-  const { userLabels } = useEmailLabels();
+};
+
+// Fork: in the Mac app the sender's mails come from the local mail store, like
+// the mail view; only the browser asks Gmail.
+function SenderEmails(props: SenderEmailsProps) {
+  const client = useOptionalMailClient();
+  return client ? (
+    <LocalSenderEmails {...props} />
+  ) : (
+    <RemoteSenderEmails {...props} />
+  );
+}
+
+function LocalSenderEmails({
+  fromEmail,
+  type,
+  onOpenThread,
+}: SenderEmailsProps) {
+  const { emailAccountId } = useAccount();
+  const query = useMemo(() => ({ fromEmail, type }), [fromEmail, type]);
+  const { threads, isLoading, error, hasMore, isLoadingMore, loadMore } =
+    useMailThreads({ emailAccountId, query });
+
+  return (
+    <SenderThreadList
+      fromEmail={fromEmail}
+      type={type}
+      threads={threads}
+      isLoading={isLoading}
+      error={error}
+      hasMore={hasMore}
+      isLoadingMore={isLoadingMore}
+      onLoadMore={loadMore}
+      onOpenThread={onOpenThread}
+    />
+  );
+}
+
+function RemoteSenderEmails({
+  fromEmail,
+  type,
+  refreshInterval,
+  onOpenThread,
+}: SenderEmailsProps) {
   const { data, error, isLoading, size, setSize } =
     useSWRInfinite<ThreadsListResponse>(
       (_index, previousPage: ThreadsListResponse | null) => {
@@ -296,11 +333,49 @@ function SenderEmails({
       },
       { refreshInterval },
     );
-  const threads = data?.flatMap((page) => page.threads) ?? [];
-  const isLoadingMore = !!data && size > data.length;
 
   return (
-    <LoadingContent loading={isLoading} error={error}>
+    <SenderThreadList
+      fromEmail={fromEmail}
+      type={type}
+      threads={data?.flatMap((page) => page.threads) ?? []}
+      isLoading={isLoading}
+      error={error}
+      hasMore={!!data?.at(-1)?.nextPageToken}
+      isLoadingMore={!!data && size > data.length}
+      onLoadMore={() => setSize(size + 1)}
+      onOpenThread={onOpenThread}
+    />
+  );
+}
+
+function SenderThreadList({
+  fromEmail,
+  type,
+  threads,
+  isLoading,
+  error,
+  hasMore,
+  isLoadingMore,
+  onLoadMore,
+  onOpenThread,
+}: {
+  fromEmail: string;
+  type?: "all";
+  threads: ThreadsListResponse["threads"];
+  isLoading: boolean;
+  error: unknown;
+  hasMore: boolean;
+  isLoadingMore: boolean;
+  onLoadMore: () => void;
+  onOpenThread: (threadId: string) => void;
+}) {
+  const { t } = useLingui();
+  const { userEmail } = useAccount();
+  const { userLabels } = useEmailLabels();
+
+  return (
+    <LoadingContent loading={isLoading} error={error as never}>
       <ThreadList
         threads={threads}
         emptyMessage={
@@ -322,9 +397,9 @@ function SenderEmails({
         }}
         onToggleSelect={noop}
         onSelectRangeTo={noop}
-        showLoadMore={!!data?.at(-1)?.nextPageToken}
+        showLoadMore={hasMore}
         isLoadingMore={isLoadingMore}
-        onLoadMore={() => setSize(size + 1)}
+        onLoadMore={onLoadMore}
         listKey={`bulk-unsubscribe:${fromEmail}:${type ?? "inbox"}`}
       />
     </LoadingContent>

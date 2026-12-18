@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { recordMailViewAction } from "@/utils/email-actions/mail-view-actions";
 import { withEmailAccount, withEmailProvider } from "@/utils/middleware";
 import {
   MAIL_PROTOCOL_VERSION,
@@ -76,6 +77,17 @@ export const PUT = withEmailProvider(
       attemptId: parsed.data.attemptId,
       signal: request.signal,
     });
+    // Fork: count archive/delete for the analytics card.
+    after(() =>
+      recordMailViewAction({
+        operation: parsed.data.operation,
+        result,
+        emailAccountId: request.auth.emailAccountId,
+        ownerEmail: request.auth.email,
+      }).catch((error) =>
+        request.logger.warn("Could not count mail view action", { error }),
+      ),
+    );
     return NextResponse.json(
       operationAdmitResultSchema.parse({
         ...result,
