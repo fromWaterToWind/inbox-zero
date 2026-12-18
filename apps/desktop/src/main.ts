@@ -22,6 +22,7 @@ import {
   type IpcMainEvent,
   type IpcMainInvokeEvent,
 } from "electron";
+import { startClaudeDrafts } from "./claude-drafts";
 import {
   type DesktopBootFailure,
   installDesktopLoadRecovery,
@@ -464,6 +465,12 @@ function startDesktopApp() {
     refreshDesktopMenu = applyDesktopMenu;
     applyDesktopMenu();
     if (!shouldSmokeLocalMail()) {
+      // Fork: Claude drafts through the user's own Claude subscription.
+      const appSession = session.fromPartition(PARTITION);
+      startClaudeDrafts({
+        fetch: (url, init) => appSession.fetch(url, init),
+        appOrigin,
+      });
       // Overlap TLS/socket setup with window creation and page load.
       session
         .fromPartition(PARTITION)

@@ -230,6 +230,15 @@ model EmailAccount {
   followUpNeedsReplyDays    Float?
   followUpAutoDraftEnabled  Boolean @default(false)
 
+  /// Fork: Claude drafts replies to mails of this rule, through the Mac app
+  /// and the user's Claude subscription. Off while null.
+  claudeDraftRuleId       String?
+  /// Fork: how Claude should write those drafts.
+  claudeDraftInstructions String?
+  /// Fork: only mails sorted from this point on get a Claude draft.
+  claudeDraftsSince       DateTime?
+  claudeDrafts            ClaudeDraft[]
+
   digestSendEmail     Boolean   @default(true)
   digestSchedule      Schedule?
   learnedWritingStyle String?
@@ -864,6 +873,7 @@ model ExecutedRule {
 
   actionItems      ExecutedAction[]
   scheduledActions ScheduledAction[]
+  claudeDraft      ClaudeDraft?
 
   @@index([emailAccountId, threadId, messageId, ruleId])
   @@index([emailAccountId, messageId])
@@ -3045,4 +3055,28 @@ model LoopsEmailSource {
   @@unique([campaignId], map: "LoopsEmailSource_campaignId_unversioned_key", where: { emailMessageId: null, campaignId: { not: null } })
   @@index([loopId])
   @@index([campaignId])
+}
+
+/// Fork: the Claude draft for one sorted mail (see utils/claude-drafts).
+model ClaudeDraft {
+  id        String            @id @default(cuid())
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+  status    ClaudeDraftStatus
+  draftId   String?
+  error     String?
+  attempts  Int               @default(1)
+
+  executedRuleId String       @unique
+  executedRule   ExecutedRule @relation(fields: [executedRuleId], references: [id], onDelete: Cascade)
+  emailAccountId String
+  emailAccount   EmailAccount @relation(fields: [emailAccountId], references: [id], onDelete: Cascade)
+
+  @@index([emailAccountId, updatedAt])
+}
+
+enum ClaudeDraftStatus {
+  DRAFTED
+  FAILED
+  SKIPPED
 }

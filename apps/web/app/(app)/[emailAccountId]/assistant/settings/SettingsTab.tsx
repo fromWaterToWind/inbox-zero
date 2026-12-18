@@ -1,3 +1,4 @@
+import { ClaudeDraftsSetting } from "./ClaudeDraftsSetting";
 import { Trans } from "@lingui/react/macro";
 import { AboutSetting } from "@/app/(app)/[emailAccountId]/assistant/settings/AboutSetting";
 import { SensitiveDataPolicySetting } from "@/app/(app)/[emailAccountId]/assistant/settings/SensitiveDataPolicySetting";
@@ -31,6 +32,9 @@ export function SettingsTab() {
           <DraftConfidenceSetting />
         </div>
       )}
+
+      {/* Fork: independent of the built-in AI drafts. */}
+      <ClaudeDraftsSetting />
 
       <div className="space-y-2">
         <SectionHeader>

@@ -25,6 +25,7 @@ Grundsatz: Alles, was automatisch passiert, ist in Inbox Zero selbst einstellbar
 | fertig | Analytics liest die Kopfdaten aus dem lokalen Mail-Speicher der Mac-App (`readStatsMessages`) statt sie von Gmail zu holen; ohne lokalen Speicher (Browser) wie bisher Gmail | – |
 | fertig | Eigene Mac-App aus dem Fork (`eigene-mac-app.yml`, `electron-builder.fork.yml`): arm64, ohne Apple-Signatur, ohne Menüleisten-Helfer, ohne Upstream-Auto-Update; gleiche appId, nutzt also den vorhandenen lokalen Speicher | – |
 | offen | Assistent lernt aus eigenen Antworten (nicht aus Labels) | – |
+| fertig | Claude-Entwürfe (Assistent → Einstellungen): für die Mails einer Regel (z. B. Feedback) schreibt Claude Antwort-Entwürfe über das eigene Claude-Abo. Die Mac-App fragt alle 3 min `/api/user/claude-drafts/jobs`, ruft die `claude`-Kommandozeile ohne Werkzeuge auf und gibt den Text zurück; der Server legt den Gmail-Entwurf an (`utils/claude-drafts`, `apps/desktop/src/claude-drafts.ts`). Nur Mails ab dem Einschalten, nichts wird gesendet | – |
 | fertig | Helfer `abhaken` entfällt, Inbox Zero labelt ein- und ausgehend selbst | Helfer `abhaken` |
 
 **Texte:** Nach neuen `t`/`<Trans>`-Texten `cd apps/web && npx lingui extract` laufen lassen und dann die deutsche Übersetzung in `locales/de/messages.po` eintragen. Nur von Hand in die de-Datei eintragen reicht nicht: Die englische Oberfläche zeigt sonst Kennungen wie „RXIm-j“ statt Text.

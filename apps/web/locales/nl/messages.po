@@ -3292,6 +3292,14 @@ msgstr "Kies welke regels meldingen versturen en waarheen."
 msgid "Choose your plan"
 msgstr "Kies je abonnement"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Claude drafts"
+msgstr ""
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Claude writes reply drafts for “{ruleName}” mails, in the Mac app through your Claude subscription. Nothing is sent."
+msgstr ""
+
 #: app/(app)/[emailAccountId]/clean/history/page.tsx
 msgid "Clean History"
 msgstr "Geschiedenis opschonen"
@@ -3975,6 +3983,7 @@ msgstr "{0} kon niet worden verwijderd."
 msgid "Could not remove the attachment."
 msgstr "De bijlage kon niet worden verwijderd."
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
 msgid "Could not save"
 msgstr ""
@@ -4965,6 +4974,10 @@ msgstr "Zekerheid van concept bijgewerkt"
 msgid "Draft content (optional)"
 msgstr "Inhoud van concept (optioneel)"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Draft created"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/settings/FollowUpRemindersSetting.tsx
 msgid "Draft follow-up emails"
 msgstr "Opvolgmails opstellen"
@@ -4982,6 +4995,10 @@ msgstr "Concept klaar"
 #: app/(app)/[emailAccountId]/onboarding/StepDraft.tsx
 msgid "Draft replies"
 msgstr "Antwoorden opstellen"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Draft replies for mails of this rule"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/settings/DraftReplies.tsx
 msgid "Draft replies in your tone to emails that need a reply. Turning this off keeps the To Reply label."
@@ -5119,6 +5136,7 @@ msgstr "bewerken"
 
 #: app/(app)/[emailAccountId]/assistant/knowledge/KnowledgeBase.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/AboutSetting.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/PersonalSignatureSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/SignaturesSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/WritingStyleSetting.tsx
@@ -5905,6 +5923,7 @@ msgstr "Selectie naar boven uitbreiden"
 msgid "Extra Content"
 msgstr "Extra inhoud"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/meetings/recording-status.ts
 #: app/(app)/[emailAccountId]/quick-bulk-archive/BulkArchiveTab.tsx
 #: components/BulkArchiveCards.tsx
@@ -6885,6 +6904,10 @@ msgstr "Leuk je te ontmoeten! Ik deel graag de huisstijlrichtlijnen"
 msgid "greater than"
 msgstr "groter dan"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Greeting, tone, length, what to ask for, how to sign off"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/condition-messages.ts
 msgid "Group"
 msgstr "Groep"
@@ -7020,6 +7043,10 @@ msgstr "Geschiedenis"
 #: app/(app)/[emailAccountId]/calendars/ConfigureBookingLinkDialog.tsx
 msgid "hours"
 msgstr "uur"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "How Claude should write"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/onboarding/StepHowYouHeard.tsx
 msgid "How did you hear about Inbox Zero?"
@@ -9909,10 +9936,15 @@ msgid "Number of users by rules executed in selected period"
 msgstr "Aantal gebruikers op basis van uitgevoerde regels in de geselecteerde periode"
 
 #: app/(app)/[emailAccountId]/assistant/RuleForm.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/SensitiveDataPolicySetting.tsx
 msgid "Off"
 msgstr "Uit"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Off. Claude can write reply drafts for the mails of one rule, in the Mac app through your Claude subscription."
+msgstr ""
 
 #: app/(app)/[emailAccountId]/settings/McpSection.tsx
 msgid "Offline access"
@@ -10025,6 +10057,10 @@ msgstr "Verwijdert alleen concepten die door {BRAND_NAME} zijn gemaakt en die je
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/BulkUnsubscribeSection.tsx
 msgid "Only senders without an unsubscribe link are left"
 msgstr "Alleen afzenders zonder uitschrijflink zijn nog over"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Only the mails of the chosen rule go to Claude, and only mails sorted after you turn this on. Claude runs in the Inbox Zero Mac app while it is open. Drafts stay drafts until you send them."
+msgstr ""
 
 #: app/(app)/[emailAccountId]/meetings/join-rule-options.ts
 msgid "Only the ones I turn on myself"
@@ -11503,6 +11539,7 @@ msgstr "Zaterdag"
 
 #: app/(app)/[emailAccountId]/assistant/ActionAttachmentsField.tsx
 #: app/(app)/[emailAccountId]/assistant/RuleForm.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/FollowUpRemindersSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/ProactiveUpdatesSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/WritingStyleSetting.tsx
@@ -11565,6 +11602,7 @@ msgstr "Fragment opslaan"
 msgid "Save up to 20%"
 msgstr "Bespaar tot 20%"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: components/assistant-chat/tools.tsx
 msgid "Saved"
 msgstr "Opgeslagen"
@@ -12541,6 +12579,7 @@ msgid "Skip the AI request when sensitive data is found."
 msgstr "Sla het AI-verzoek over wanneer gevoelige gegevens worden gevonden."
 
 #: app/(app)/[emailAccountId]/assistant/ResultDisplay.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/drive/FilingActivity.tsx
 #: components/drive/FilingStatusCell.tsx
 msgid "Skipped"
@@ -13124,6 +13163,15 @@ msgstr "De integratie is niet gekoppeld. Koppel hem op de pagina Integraties."
 #: app/(app)/[emailAccountId]/compose/useComposeDraft.ts
 msgid "The local draft will be discarded. A mailbox draft may still exist; check Drafts in Gmail or Outlook."
 msgstr "Het lokale concept wordt verwijderd. Mogelijk bestaat er nog een concept in je mailbox; controleer Concepten in Gmail of Outlook."
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "The Mac app has not asked for work yet."
+msgstr ""
+
+#. placeholder {0}: formatTime(data.lastAskedAt)
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "The Mac app last asked for work: {0}"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/meetings/page.tsx
 msgid "The meeting notetaker is turned off on this server. Set NEXT_PUBLIC_MEETING_RECORDER_ENABLED=true and see the self-hosting docs to configure it."

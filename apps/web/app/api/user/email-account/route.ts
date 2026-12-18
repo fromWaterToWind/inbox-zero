@@ -30,6 +30,8 @@ async function getEmailAccount({
       multiRuleSelectionEnabled: true,
       mailPollIntervalMinutes: true,
       mailLastPolledAt: true,
+      claudeDraftRuleId: true,
+      claudeDraftInstructions: true,
       sensitiveDataPolicy: true,
       draftReplyConfidence: true,
       allowHiddenAiDraftLinks: true,

@@ -3292,6 +3292,14 @@ msgstr "알림을 보낼 규칙과 알림 전달 위치를 선택하세요."
 msgid "Choose your plan"
 msgstr "요금제 선택"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Claude drafts"
+msgstr ""
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Claude writes reply drafts for “{ruleName}” mails, in the Mac app through your Claude subscription. Nothing is sent."
+msgstr ""
+
 #: app/(app)/[emailAccountId]/clean/history/page.tsx
 msgid "Clean History"
 msgstr "기록 정리"
@@ -3975,6 +3983,7 @@ msgstr "{0}을(를) 제거하지 못했어요."
 msgid "Could not remove the attachment."
 msgstr "첨부 파일을 제거하지 못했어요."
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
 msgid "Could not save"
 msgstr ""
@@ -4965,6 +4974,10 @@ msgstr "초안 신뢰도를 업데이트했어요"
 msgid "Draft content (optional)"
 msgstr "초안 내용 (선택 사항)"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Draft created"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/settings/FollowUpRemindersSetting.tsx
 msgid "Draft follow-up emails"
 msgstr "후속 이메일 초안 작성"
@@ -4982,6 +4995,10 @@ msgstr "초안 준비됨"
 #: app/(app)/[emailAccountId]/onboarding/StepDraft.tsx
 msgid "Draft replies"
 msgstr "답장 초안"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Draft replies for mails of this rule"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/settings/DraftReplies.tsx
 msgid "Draft replies in your tone to emails that need a reply. Turning this off keeps the To Reply label."
@@ -5119,6 +5136,7 @@ msgstr "편집"
 
 #: app/(app)/[emailAccountId]/assistant/knowledge/KnowledgeBase.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/AboutSetting.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/PersonalSignatureSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/SignaturesSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/WritingStyleSetting.tsx
@@ -5905,6 +5923,7 @@ msgstr "선택 범위를 위로 확장"
 msgid "Extra Content"
 msgstr "추가 콘텐츠"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/meetings/recording-status.ts
 #: app/(app)/[emailAccountId]/quick-bulk-archive/BulkArchiveTab.tsx
 #: components/BulkArchiveCards.tsx
@@ -6885,6 +6904,10 @@ msgstr "만나서 반가워요! 브랜드 가이드라인을 기꺼이 공유해
 msgid "greater than"
 msgstr "초과"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Greeting, tone, length, what to ask for, how to sign off"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/condition-messages.ts
 msgid "Group"
 msgstr "그룹"
@@ -7020,6 +7043,10 @@ msgstr "기록"
 #: app/(app)/[emailAccountId]/calendars/ConfigureBookingLinkDialog.tsx
 msgid "hours"
 msgstr "시간"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "How Claude should write"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/onboarding/StepHowYouHeard.tsx
 msgid "How did you hear about Inbox Zero?"
@@ -9909,10 +9936,15 @@ msgid "Number of users by rules executed in selected period"
 msgstr "선택한 기간에 실행된 규칙 수별 사용자 수"
 
 #: app/(app)/[emailAccountId]/assistant/RuleForm.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/SensitiveDataPolicySetting.tsx
 msgid "Off"
 msgstr "끔"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Off. Claude can write reply drafts for the mails of one rule, in the Mac app through your Claude subscription."
+msgstr ""
 
 #: app/(app)/[emailAccountId]/settings/McpSection.tsx
 msgid "Offline access"
@@ -10025,6 +10057,10 @@ msgstr "{BRAND_NAME}에서 만들었고 직접 수정하지 않은 초안만 제
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/BulkUnsubscribeSection.tsx
 msgid "Only senders without an unsubscribe link are left"
 msgstr "구독 취소 링크가 없는 발신자만 남았어요"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Only the mails of the chosen rule go to Claude, and only mails sorted after you turn this on. Claude runs in the Inbox Zero Mac app while it is open. Drafts stay drafts until you send them."
+msgstr ""
 
 #: app/(app)/[emailAccountId]/meetings/join-rule-options.ts
 msgid "Only the ones I turn on myself"
@@ -11503,6 +11539,7 @@ msgstr "토요일"
 
 #: app/(app)/[emailAccountId]/assistant/ActionAttachmentsField.tsx
 #: app/(app)/[emailAccountId]/assistant/RuleForm.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/FollowUpRemindersSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/ProactiveUpdatesSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/WritingStyleSetting.tsx
@@ -11565,6 +11602,7 @@ msgstr "스니펫 저장"
 msgid "Save up to 20%"
 msgstr "최대 20% 할인"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: components/assistant-chat/tools.tsx
 msgid "Saved"
 msgstr "저장됨"
@@ -12541,6 +12579,7 @@ msgid "Skip the AI request when sensitive data is found."
 msgstr "민감한 데이터가 발견되면 AI 요청을 건너뛰어요."
 
 #: app/(app)/[emailAccountId]/assistant/ResultDisplay.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/drive/FilingActivity.tsx
 #: components/drive/FilingStatusCell.tsx
 msgid "Skipped"
@@ -13124,6 +13163,15 @@ msgstr "연동이 연결되어 있지 않아요. 연동 페이지에서 연결�
 #: app/(app)/[emailAccountId]/compose/useComposeDraft.ts
 msgid "The local draft will be discarded. A mailbox draft may still exist; check Drafts in Gmail or Outlook."
 msgstr "로컬 초안은 삭제돼요. 메일함에 초안이 남아 있을 수 있으니 Gmail 또는 Outlook의 임시보관함을 확인하세요."
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "The Mac app has not asked for work yet."
+msgstr ""
+
+#. placeholder {0}: formatTime(data.lastAskedAt)
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "The Mac app last asked for work: {0}"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/meetings/page.tsx
 msgid "The meeting notetaker is turned off on this server. Set NEXT_PUBLIC_MEETING_RECORDER_ENABLED=true and see the self-hosting docs to configure it."

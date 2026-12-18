@@ -3292,6 +3292,14 @@ msgstr "どのルールが通知を送るか、またその送信先を選択し
 msgid "Choose your plan"
 msgstr "プランを選択"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Claude drafts"
+msgstr ""
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Claude writes reply drafts for “{ruleName}” mails, in the Mac app through your Claude subscription. Nothing is sent."
+msgstr ""
+
 #: app/(app)/[emailAccountId]/clean/history/page.tsx
 msgid "Clean History"
 msgstr "クリーンアップ履歴"
@@ -3975,6 +3983,7 @@ msgstr "{0} を削除できませんでした。"
 msgid "Could not remove the attachment."
 msgstr "添付ファイルを削除できませんでした。"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
 msgid "Could not save"
 msgstr ""
@@ -4965,6 +4974,10 @@ msgstr "下書きの確信度を更新しました"
 msgid "Draft content (optional)"
 msgstr "下書きの内容（任意）"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Draft created"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/settings/FollowUpRemindersSetting.tsx
 msgid "Draft follow-up emails"
 msgstr "フォローアップメールを下書き"
@@ -4982,6 +4995,10 @@ msgstr "下書きの準備ができました"
 #: app/(app)/[emailAccountId]/onboarding/StepDraft.tsx
 msgid "Draft replies"
 msgstr "返信の下書き"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Draft replies for mails of this rule"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/settings/DraftReplies.tsx
 msgid "Draft replies in your tone to emails that need a reply. Turning this off keeps the To Reply label."
@@ -5119,6 +5136,7 @@ msgstr "編集"
 
 #: app/(app)/[emailAccountId]/assistant/knowledge/KnowledgeBase.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/AboutSetting.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/PersonalSignatureSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/SignaturesSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/WritingStyleSetting.tsx
@@ -5905,6 +5923,7 @@ msgstr "選択範囲を上に拡張"
 msgid "Extra Content"
 msgstr "追加コンテンツ"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/meetings/recording-status.ts
 #: app/(app)/[emailAccountId]/quick-bulk-archive/BulkArchiveTab.tsx
 #: components/BulkArchiveCards.tsx
@@ -6885,6 +6904,10 @@ msgstr "お会いできて嬉しいです!ブランドガイドラインを喜�
 msgid "greater than"
 msgstr "より大きい"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Greeting, tone, length, what to ask for, how to sign off"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/condition-messages.ts
 msgid "Group"
 msgstr "グループ"
@@ -7020,6 +7043,10 @@ msgstr "履歴"
 #: app/(app)/[emailAccountId]/calendars/ConfigureBookingLinkDialog.tsx
 msgid "hours"
 msgstr "時間"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "How Claude should write"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/onboarding/StepHowYouHeard.tsx
 msgid "How did you hear about Inbox Zero?"
@@ -9909,10 +9936,15 @@ msgid "Number of users by rules executed in selected period"
 msgstr "選択期間に実行されたルール数別のユーザー数"
 
 #: app/(app)/[emailAccountId]/assistant/RuleForm.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/SensitiveDataPolicySetting.tsx
 msgid "Off"
 msgstr "オフ"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Off. Claude can write reply drafts for the mails of one rule, in the Mac app through your Claude subscription."
+msgstr ""
 
 #: app/(app)/[emailAccountId]/settings/McpSection.tsx
 msgid "Offline access"
@@ -10025,6 +10057,10 @@ msgstr "{BRAND_NAME}が作成した下書きのうち、あなたが編集して
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/BulkUnsubscribeSection.tsx
 msgid "Only senders without an unsubscribe link are left"
 msgstr "配信停止リンクのない送信者のみが残っています"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "Only the mails of the chosen rule go to Claude, and only mails sorted after you turn this on. Claude runs in the Inbox Zero Mac app while it is open. Drafts stay drafts until you send them."
+msgstr ""
 
 #: app/(app)/[emailAccountId]/meetings/join-rule-options.ts
 msgid "Only the ones I turn on myself"
@@ -11503,6 +11539,7 @@ msgstr "土曜日"
 
 #: app/(app)/[emailAccountId]/assistant/ActionAttachmentsField.tsx
 #: app/(app)/[emailAccountId]/assistant/RuleForm.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/FollowUpRemindersSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/ProactiveUpdatesSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/WritingStyleSetting.tsx
@@ -11565,6 +11602,7 @@ msgstr "スニペットを保存"
 msgid "Save up to 20%"
 msgstr "最大 20% お得"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: components/assistant-chat/tools.tsx
 msgid "Saved"
 msgstr "保存済み"
@@ -12541,6 +12579,7 @@ msgid "Skip the AI request when sensitive data is found."
 msgstr "機密データが見つかった場合は AI へのリクエストをスキップします。"
 
 #: app/(app)/[emailAccountId]/assistant/ResultDisplay.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/drive/FilingActivity.tsx
 #: components/drive/FilingStatusCell.tsx
 msgid "Skipped"
@@ -13124,6 +13163,15 @@ msgstr "連携が接続されていません。連携ページで接続してく
 #: app/(app)/[emailAccountId]/compose/useComposeDraft.ts
 msgid "The local draft will be discarded. A mailbox draft may still exist; check Drafts in Gmail or Outlook."
 msgstr "ローカルの下書きは破棄されます。メールボックスの下書きが残っている場合があります。Gmail または Outlook の下書きを確認してください。"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "The Mac app has not asked for work yet."
+msgstr ""
+
+#. placeholder {0}: formatTime(data.lastAskedAt)
+#: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+msgid "The Mac app last asked for work: {0}"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/meetings/page.tsx
 msgid "The meeting notetaker is turned off on this server. Set NEXT_PUBLIC_MEETING_RECORDER_ENABLED=true and see the self-hosting docs to configure it."
