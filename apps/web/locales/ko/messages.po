@@ -3259,6 +3259,10 @@ msgstr "예시에서 선택"
 msgid "Choose how filing updates should reach you"
 msgstr "정리 업데이트를 받을 방법을 선택하세요"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
+msgid "Choose labels whose mails are never deleted automatically, e.g. receipts."
+msgstr ""
+
 #: components/assistant-chat/examples-dialog.tsx
 msgid "Choose persona"
 msgstr "페르소나 선택"
@@ -3989,6 +3993,7 @@ msgstr "첨부 파일을 제거하지 못했어요."
 
 #: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
 msgid "Could not save"
 msgstr ""
 
@@ -4548,6 +4553,10 @@ msgstr "오래된 초안 삭제"
 #: components/assistant-chat/tools.tsx
 msgid "Delete rule"
 msgstr "규칙 삭제"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
+msgid "Delete rules, the 14-day switch and deleting all mails of a sender leave mails with these labels alone. Deleting a single mail by hand still works."
+msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/settings/SignaturesSetting.tsx
 msgid "Delete signature"
@@ -5142,6 +5151,7 @@ msgstr "편집"
 #: app/(app)/[emailAccountId]/assistant/settings/AboutSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/PersonalSignatureSetting.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/SignaturesSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/WritingStyleSetting.tsx
 #: app/(app)/[emailAccountId]/mail/MailboxItemContextMenu.tsx
@@ -8560,6 +8570,10 @@ msgstr "메일 탐색"
 msgid "Mail setup"
 msgstr "메일 설정"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
+msgid "Mails with these labels are never deleted automatically: {joined}"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/ActionAttachmentsField.tsx
 msgid "Make sure your Drive connection contains PDF files or folders."
 msgstr "Drive 연결에 PDF 파일이나 폴더가 있는지 확인해 주세요."
@@ -9200,6 +9214,10 @@ msgstr ""
 #: app/(app)/[emailAccountId]/settings/ApiKeysSection.tsx
 msgid "Never"
 msgstr "안 함"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
+msgid "Never delete"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/meetings/MeetingRecorderOnboarding.tsx
 msgid "Never write meeting notes again"
@@ -11546,6 +11564,7 @@ msgstr "토요일"
 #: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/FollowUpRemindersSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/ProactiveUpdatesSetting.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/WritingStyleSetting.tsx
 #: app/(app)/[emailAccountId]/calendars/AvailabilitySection.tsx
 #: app/(app)/[emailAccountId]/calendars/BookingLinksSection.tsx
@@ -11607,6 +11626,7 @@ msgid "Save up to 20%"
 msgstr "최대 20% 할인"
 
 #: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
 #: components/assistant-chat/tools.tsx
 msgid "Saved"
 msgstr "저장됨"

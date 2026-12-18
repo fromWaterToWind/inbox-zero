@@ -8,7 +8,10 @@ import { changeSenderRulesSchema } from "@/utils/actions/sender-rules.validation
 import { createEmailProvider } from "@/utils/email/provider";
 import type { Logger } from "@/utils/logger";
 import { trashSendersInBackground } from "@/utils/email/trash-senders-in-background";
-import { changeSenderRules } from "@/utils/sender-rules/sender-rules";
+import {
+  changeSenderRules,
+  getSenderRuleStates,
+} from "@/utils/sender-rules/sender-rules";
 import { SENDER_DELETE_AFTER_DAYS } from "@/utils/sender-rules/sender-rule-table";
 
 export const changeSenderRulesAction = actionClient
@@ -62,6 +65,16 @@ async function startTrashing({
     ownerEmail,
     emailAccountId,
     olderThanDays: SENDER_DELETE_AFTER_DAYS,
+    shouldContinueSender: (sender) =>
+      isStillDeletingAfter14Days(emailAccountId, sender),
     logger,
   });
+}
+
+async function isStillDeletingAfter14Days(
+  emailAccountId: string,
+  sender: string,
+) {
+  const states = await getSenderRuleStates(emailAccountId);
+  return states[sender.toLowerCase()]?.deleteAfter14Days === true;
 }

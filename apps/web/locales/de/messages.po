@@ -3259,6 +3259,10 @@ msgstr "Aus Beispielen wählen"
 msgid "Choose how filing updates should reach you"
 msgstr "Wähle, wie dich Updates zur Ablage erreichen sollen"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
+msgid "Choose labels whose mails are never deleted automatically, e.g. receipts."
+msgstr "Labels wählen, deren Mails nie automatisch gelöscht werden, z. B. Belege."
+
 #: components/assistant-chat/examples-dialog.tsx
 msgid "Choose persona"
 msgstr "Persona auswählen"
@@ -3989,6 +3993,7 @@ msgstr "Der Anhang konnte nicht entfernt werden."
 
 #: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
 msgid "Could not save"
 msgstr "Speichern fehlgeschlagen"
 
@@ -4548,6 +4553,10 @@ msgstr "Alte Entwürfe löschen"
 #: components/assistant-chat/tools.tsx
 msgid "Delete rule"
 msgstr "Regel löschen"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
+msgid "Delete rules, the 14-day switch and deleting all mails of a sender leave mails with these labels alone. Deleting a single mail by hand still works."
+msgstr "Lösch-Regeln, der 14-Tage-Schalter und „alle Mails des Absenders löschen“ lassen Mails mit diesen Labels in Ruhe. Eine einzelne Mail von Hand löschen geht weiter."
 
 #: app/(app)/[emailAccountId]/assistant/settings/SignaturesSetting.tsx
 msgid "Delete signature"
@@ -5142,6 +5151,7 @@ msgstr "bearbeiten"
 #: app/(app)/[emailAccountId]/assistant/settings/AboutSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/PersonalSignatureSetting.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/SignaturesSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/WritingStyleSetting.tsx
 #: app/(app)/[emailAccountId]/mail/MailboxItemContextMenu.tsx
@@ -8560,6 +8570,10 @@ msgstr "Mail-Navigation"
 msgid "Mail setup"
 msgstr "Mail-Einrichtung"
 
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
+msgid "Mails with these labels are never deleted automatically: {joined}"
+msgstr "Mails mit diesen Labels werden nie automatisch gelöscht: {joined}"
+
 #: app/(app)/[emailAccountId]/assistant/ActionAttachmentsField.tsx
 msgid "Make sure your Drive connection contains PDF files or folders."
 msgstr "Stelle sicher, dass deine Drive-Verbindung PDF-Dateien oder Ordner enthält."
@@ -9200,6 +9214,10 @@ msgstr "noch nie"
 #: app/(app)/[emailAccountId]/settings/ApiKeysSection.tsx
 msgid "Never"
 msgstr "Nie"
+
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
+msgid "Never delete"
+msgstr "Nie löschen"
 
 #: app/(app)/[emailAccountId]/meetings/MeetingRecorderOnboarding.tsx
 msgid "Never write meeting notes again"
@@ -11546,6 +11564,7 @@ msgstr "Samstag"
 #: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/FollowUpRemindersSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/ProactiveUpdatesSetting.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/WritingStyleSetting.tsx
 #: app/(app)/[emailAccountId]/calendars/AvailabilitySection.tsx
 #: app/(app)/[emailAccountId]/calendars/BookingLinksSection.tsx
@@ -11607,6 +11626,7 @@ msgid "Save up to 20%"
 msgstr "Spare bis zu 20 %"
 
 #: app/(app)/[emailAccountId]/assistant/settings/ClaudeDraftsSetting.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/ProtectedLabelsSetting.tsx
 #: components/assistant-chat/tools.tsx
 msgid "Saved"
 msgstr "Gespeichert"

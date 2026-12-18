@@ -24,6 +24,7 @@ export function startLocalEmailActionLog() {
 async function recordEmailAction(event: TinybirdEmailAction) {
   // Archiving must not fail because the statistics could not be written.
   try {
+    if (await isAlreadyRecorded(event)) return;
     await prisma.emailActionLog.create({
       data: {
         ownerEmail: event.ownerEmail.toLowerCase(),
@@ -36,6 +37,23 @@ async function recordEmailAction(event: TinybirdEmailAction) {
   } catch (error) {
     logger.warn("Could not record email action", { error });
   }
+}
+
+const DUPLICATE_WINDOW_MS = 60 * 60 * 1000;
+
+// Deleting a sender's mails reports each thread twice: once per thread and
+// once more as a bulk action (report 19.12.: deletes counted double).
+async function isAlreadyRecorded(event: TinybirdEmailAction) {
+  const existing = await prisma.emailActionLog.findFirst({
+    where: {
+      ownerEmail: event.ownerEmail.toLowerCase(),
+      threadId: event.threadId,
+      action: event.action,
+      createdAt: { gte: new Date(event.timestamp - DUPLICATE_WINDOW_MS) },
+    },
+    select: { id: true },
+  });
+  return Boolean(existing);
 }
 
 /** Per day in the web server's time zone, oldest first, like the Tinybird pipe. */

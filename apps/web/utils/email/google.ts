@@ -1,6 +1,7 @@
 import type { ProviderMailboxSearch } from "@/utils/email/types";
 import {
   afterThreadTrashed,
+  shouldStopSender,
   getGmailSenderTrashQuery,
   type TrashFromSendersOptions,
 } from "@/utils/email/sender-trash-options";
@@ -849,6 +850,7 @@ export class GmailProvider implements EmailProvider {
         const successfullyTrashedThreadIds = new Set<string>();
 
         for (const threadId of allThreadIds) {
+          if (await shouldStopSender(options, sender)) break;
           try {
             await this.trashThread(threadId, ownerEmail, "automation");
             successfullyTrashedThreadIds.add(threadId);

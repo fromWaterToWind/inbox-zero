@@ -4,6 +4,7 @@
 import { after } from "next/server";
 import type { EmailProvider } from "@/utils/email/types";
 import type { Logger } from "@/utils/logger";
+import { getProtectedLabelNames } from "@/utils/email/protected-labels";
 import {
   addTrashCompleted,
   addTrashTotal,
@@ -19,6 +20,7 @@ export function trashSendersInBackground({
   ownerEmail,
   emailAccountId,
   olderThanDays,
+  shouldContinueSender,
   logger,
 }: {
   emailProvider: EmailProvider;
@@ -26,6 +28,7 @@ export function trashSendersInBackground({
   ownerEmail: string;
   emailAccountId: string;
   olderThanDays?: number;
+  shouldContinueSender?: (sender: string) => Promise<boolean>;
   logger: Logger;
 }) {
   // Progress is only for display: a Redis hiccup must not stop the trashing.
@@ -43,6 +46,8 @@ export function trashSendersInBackground({
         emailAccountId,
         {
           olderThanDays,
+          protectedLabelNames: await getProtectedLabelNames(emailAccountId),
+          shouldContinueSender,
           pauseBetweenThreadsMs: PAUSE_BETWEEN_THREADS_MS,
           onThreadsListed: (count) =>
             report(() => addTrashTotal(emailAccountId, count)),

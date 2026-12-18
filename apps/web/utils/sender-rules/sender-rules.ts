@@ -1,5 +1,6 @@
 // Fork: moves senders between the sender-list rules (see sender-rule-table).
 // Static From rules, no AI involved.
+import { cancelScheduledDeletes } from "@/utils/sender-rules/cancel-scheduled-deletes";
 import type { Logger } from "@/utils/logger";
 import prisma from "@/utils/prisma";
 import { createRule } from "@/utils/rule/rule";
@@ -58,6 +59,9 @@ export async function changeSenderRules({
       change.deleteAfter14Days &&
       !current[sender.toLowerCase()]?.deleteAfter14Days,
   );
+  if (change.deleteAfter14Days === false) {
+    await cancelScheduledDeletes(context.emailAccountId, senders);
+  }
   return { newlyDeleting, takenFromRules: [...takenFromRules] };
 }
 

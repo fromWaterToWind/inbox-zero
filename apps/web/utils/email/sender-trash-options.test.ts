@@ -3,6 +3,7 @@ import {
   afterThreadTrashed,
   getGmailSenderTrashQuery,
   getTrashCutoffDate,
+  shouldStopSender,
 } from "@/utils/email/sender-trash-options";
 
 describe("getGmailSenderTrashQuery", () => {
@@ -55,5 +56,28 @@ describe("afterThreadTrashed", () => {
 
   it("does nothing without options", async () => {
     await expect(afterThreadTrashed()).resolves.toBeUndefined();
+  });
+});
+
+describe("protected labels in the trash query", () => {
+  it("leaves out mails with a protected label", () => {
+    expect(
+      getGmailSenderTrashQuery("no_reply@email.apple.com", {
+        olderThanDays: 14,
+        protectedLabelNames: ["Receipt"],
+      }),
+    ).toBe('from:no_reply@email.apple.com older_than:14d -label:"Receipt"');
+  });
+});
+
+// Report 19.12.: Apple kept being deleted after the switch was turned off.
+describe("shouldStopSender", () => {
+  it("stops once the switch is off", async () => {
+    const options = { shouldContinueSender: async () => false };
+    expect(await shouldStopSender(options, "a@b.de")).toBe(true);
+  });
+
+  it("goes on without a check", async () => {
+    expect(await shouldStopSender(undefined, "a@b.de")).toBe(false);
   });
 });

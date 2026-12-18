@@ -10,6 +10,21 @@ vi.mock("@/utils/prisma");
 vi.mock("@inboxzero/tinybird", () => ({ setEmailActionRecorder: vi.fn() }));
 
 describe("local email action log", () => {
+  it("skips a thread already counted for the same action (report 19.12.)", async () => {
+    startLocalEmailActionLog();
+    const recorder = vi.mocked(setEmailActionRecorder).mock.calls[0][0];
+    prisma.emailActionLog.findFirst.mockResolvedValueOnce({ id: "x" } as never);
+    prisma.emailActionLog.create.mockClear();
+    await recorder({
+      ownerEmail: "me@example.com",
+      threadId: "t1",
+      action: "delete",
+      actionSource: "user",
+      timestamp: Date.UTC(2026, 11, 19),
+    });
+    expect(prisma.emailActionLog.create).not.toHaveBeenCalled();
+  });
+
   it("records the actions publishEmailAction hands over", async () => {
     startLocalEmailActionLog();
     const recorder = vi.mocked(setEmailActionRecorder).mock.calls[0][0];

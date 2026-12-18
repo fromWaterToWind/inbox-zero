@@ -238,6 +238,9 @@ model EmailAccount {
   /// Fork: only mails sorted from this point on get a Claude draft.
   claudeDraftsSince       DateTime?
   claudeDrafts            ClaudeDraft[]
+  /// Fork: mails with one of these labels are never trashed automatically
+  /// (delete rules, sender-list deleting), e.g. receipts.
+  protectedLabelNames     String[]      @default([])
 
   digestSendEmail     Boolean   @default(true)
   digestSchedule      Schedule?

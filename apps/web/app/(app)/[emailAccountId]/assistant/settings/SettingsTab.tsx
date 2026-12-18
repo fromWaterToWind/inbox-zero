@@ -1,4 +1,5 @@
 import { ClaudeDraftsSetting } from "./ClaudeDraftsSetting";
+import { ProtectedLabelsSetting } from "./ProtectedLabelsSetting";
 import { Trans } from "@lingui/react/macro";
 import { AboutSetting } from "@/app/(app)/[emailAccountId]/assistant/settings/AboutSetting";
 import { SensitiveDataPolicySetting } from "@/app/(app)/[emailAccountId]/assistant/settings/SensitiveDataPolicySetting";
@@ -35,6 +36,7 @@ export function SettingsTab() {
 
       {/* Fork: independent of the built-in AI drafts. */}
       <ClaudeDraftsSetting />
+      <ProtectedLabelsSetting />
 
       <div className="space-y-2">
         <SectionHeader>

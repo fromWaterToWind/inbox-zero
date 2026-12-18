@@ -38,6 +38,10 @@ import { isMessagingDraftActionType } from "@/utils/actions/draft-reply";
 import { checkHasAccess } from "@/utils/premium/server";
 import { handlePreviousDraftDeletion } from "@/utils/ai/choose-rule/draft-management";
 import { isIntegrationActionEnabledForUserId } from "@/utils/integration-action.server";
+import {
+  getProtectedLabelNames,
+  threadHasProtectedLabel,
+} from "@/utils/email/protected-labels";
 
 const MODULE = "ai-actions";
 
@@ -520,7 +524,18 @@ const delete_email: ActionFunction<Record<string, unknown>> = async ({
   client,
   email,
   emailAccount,
+  logger,
 }) => {
+  // Fork: receipts and other protected mails stay (see protected-labels.ts).
+  const protectedNow = await threadHasProtectedLabel({
+    client,
+    threadId: email.threadId,
+    names: await getProtectedLabelNames(emailAccount.id),
+  });
+  if (protectedNow) {
+    logger.info("Skipped delete: thread has a protected label");
+    return;
+  }
   await client.trashThread(email.threadId, emailAccount.email, "automation");
 };
 
