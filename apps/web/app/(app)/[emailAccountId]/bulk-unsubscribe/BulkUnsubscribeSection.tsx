@@ -228,8 +228,10 @@ export function BulkUnsubscribe() {
 
   const { hasUnsubscribeAccess, mutate: refetchPremium } = usePremium();
 
+  // Fork: the list is used for cleaning up, not only for unsubscribing, so
+  // senders without an unsubscribe link are shown unless the user hides them.
   const [includeWithoutUnsubscribeLink, setIncludeWithoutUnsubscribeLink] =
-    useState(false);
+    useState(true);
   const [archiveOnUnsubscribe, setArchiveOnUnsubscribe] =
     useArchiveOnUnsubscribe();
 
