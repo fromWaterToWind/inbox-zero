@@ -1688,6 +1688,10 @@ msgstr "Archiwizuj także istniejące e-maile po rezygnacji z subskrypcji"
 msgid "Also in Slack and Telegram"
 msgstr "Także w Slack i Telegram"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules.ts
+msgid "Also taken out of the rule “{ruleNames}”"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/ActionAttachmentsField.tsx
 msgid "Always attach"
 msgstr "Zawsze dołączaj"

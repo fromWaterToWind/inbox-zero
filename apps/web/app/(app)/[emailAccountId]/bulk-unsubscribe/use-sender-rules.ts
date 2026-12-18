@@ -36,6 +36,11 @@ export function useChangeSenderRules({
     const result = await executeAsync({ froms, ...change });
     if (result?.serverError || result?.validationErrors)
       throw new Error(getActionErrorMessage(result));
+    const takenFrom = result?.data?.takenFromRules ?? [];
+    if (takenFrom.length) {
+      const ruleNames = takenFrom.join(", ");
+      toast.info(t`Also taken out of the rule “${ruleNames}”`);
+    }
     return states ?? {};
   };
 

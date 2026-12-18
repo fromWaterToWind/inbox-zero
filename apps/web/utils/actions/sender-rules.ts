@@ -6,6 +6,7 @@
 import { actionClient } from "@/utils/actions/safe-action";
 import { changeSenderRulesSchema } from "@/utils/actions/sender-rules.validation";
 import { createEmailProvider } from "@/utils/email/provider";
+import type { Logger } from "@/utils/logger";
 import { trashSendersInBackground } from "@/utils/email/trash-senders-in-background";
 import { changeSenderRules } from "@/utils/sender-rules/sender-rules";
 import { SENDER_DELETE_AFTER_DAYS } from "@/utils/sender-rules/sender-rule-table";
@@ -18,27 +19,49 @@ export const changeSenderRulesAction = actionClient
       ctx: { emailAccountId, provider, emailAccount, logger },
       parsedInput: { froms, ...change },
     }) => {
-      const newlyDeleting = await changeSenderRules({
+      const { newlyDeleting, takenFromRules } = await changeSenderRules({
         emailAccountId,
         provider,
         logger,
         senders: froms,
         change,
       });
-      if (!newlyDeleting.length) return;
-
-      const emailProvider = await createEmailProvider({
-        emailAccountId,
-        provider,
-        logger,
-      });
-      trashSendersInBackground({
-        emailProvider,
-        froms: newlyDeleting,
-        ownerEmail: emailAccount.email,
-        emailAccountId,
-        olderThanDays: SENDER_DELETE_AFTER_DAYS,
-        logger,
-      });
+      if (newlyDeleting.length)
+        await startTrashing({
+          emailAccountId,
+          provider,
+          ownerEmail: emailAccount.email,
+          froms: newlyDeleting,
+          logger,
+        });
+      return { takenFromRules };
     },
   );
+
+async function startTrashing({
+  emailAccountId,
+  provider,
+  ownerEmail,
+  froms,
+  logger,
+}: {
+  emailAccountId: string;
+  provider: string;
+  ownerEmail: string;
+  froms: string[];
+  logger: Logger;
+}) {
+  const emailProvider = await createEmailProvider({
+    emailAccountId,
+    provider,
+    logger,
+  });
+  trashSendersInBackground({
+    emailProvider,
+    froms,
+    ownerEmail,
+    emailAccountId,
+    olderThanDays: SENDER_DELETE_AFTER_DAYS,
+    logger,
+  });
+}

@@ -1688,6 +1688,10 @@ msgstr "Archivar también los correos existentes al cancelar la suscripción"
 msgid "Also in Slack and Telegram"
 msgstr "También en Slack y Telegram"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules.ts
+msgid "Also taken out of the rule “{ruleNames}”"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/ActionAttachmentsField.tsx
 msgid "Always attach"
 msgstr "Adjuntar siempre"

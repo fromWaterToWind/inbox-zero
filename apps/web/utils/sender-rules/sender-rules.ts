@@ -16,6 +16,7 @@ import {
   type SenderRuleState,
   type SenderRuleStates,
 } from "@/utils/sender-rules/sender-rule-table";
+import { findRuleTakeovers } from "@/utils/sender-rules/sender-rule-takeover";
 
 type RuleContext = { emailAccountId: string; provider: string; logger: Logger };
 
@@ -35,7 +36,8 @@ export async function getSenderRuleStates(
 
 /**
  * Applies a switch change to the senders. Returns the senders whose
- * "delete after 14 days" switch was just turned on.
+ * "delete after 14 days" switch was just turned on, and the names of other
+ * rules the senders were taken out of.
  */
 export async function changeSenderRules({
   senders,
@@ -44,18 +46,22 @@ export async function changeSenderRules({
 }: RuleContext & {
   senders: string[];
   change: Partial<SenderRuleState>;
-}): Promise<string[]> {
+}): Promise<{ newlyDeleting: string[]; takenFromRules: string[] }> {
   const current = await getSenderRuleStates(context.emailAccountId);
+  const takenFromRules = new Set<string>();
   for (const group of groupSendersByNewState(senders, current, change)) {
-    await moveSendersToState({ ...context, ...group });
+    const names = await moveSendersToState({ ...context, ...group });
+    for (const name of names) takenFromRules.add(name);
   }
-  return senders.filter(
+  const newlyDeleting = senders.filter(
     (sender) =>
       change.deleteAfter14Days &&
       !current[sender.toLowerCase()]?.deleteAfter14Days,
   );
+  return { newlyDeleting, takenFromRules: [...takenFromRules] };
 }
 
+/** Returns the names of other rules the senders were taken out of. */
 async function moveSendersToState({
   senders,
   state,
@@ -66,7 +72,48 @@ async function moveSendersToState({
     if (definition !== target)
       await removeSendersFromRule(definition, senders, context.emailAccountId);
   }
-  if (target) await addSendersToRule(target, senders, context);
+  if (!target) return [];
+  const takenFrom = await takeSendersFromOtherRules(
+    senders,
+    context.emailAccountId,
+  );
+  await addSendersToRule(target, senders, context);
+  return takenFrom;
+}
+
+async function takeSendersFromOtherRules(
+  senders: string[],
+  emailAccountId: string,
+): Promise<string[]> {
+  const rules = await prisma.rule.findMany({
+    where: {
+      emailAccountId,
+      enabled: true,
+      from: { not: null },
+      name: { notIn: SENDER_RULES.map((rule) => rule.name) },
+    },
+    select: {
+      id: true,
+      name: true,
+      from: true,
+      instructions: true,
+      to: true,
+      subject: true,
+      body: true,
+      groupId: true,
+    },
+  });
+  const takeovers = findRuleTakeovers(rules, senders);
+  for (const { id, from } of takeovers) await setRuleFrom(id, from);
+  return takeovers.map((takeover) => takeover.name);
+}
+
+// An empty From would match nobody, so the rule rests until a sender returns.
+function setRuleFrom(ruleId: string, from: string) {
+  return prisma.rule.update({
+    where: { id: ruleId },
+    data: { from: from || null, enabled: from !== "" },
+  });
 }
 
 function findRule(definition: SenderRuleDefinition, emailAccountId: string) {
@@ -87,11 +134,7 @@ async function removeSendersFromRule(
   if (!rule) return;
   const from = removeSendersFromFromPattern(rule.from, senders);
   if (from === rule.from) return;
-  // An empty From would match nobody, so the rule rests until a sender returns.
-  await prisma.rule.update({
-    where: { id: rule.id },
-    data: { from: from || null, enabled: from !== "" },
-  });
+  await setRuleFrom(rule.id, from);
 }
 
 async function addSendersToRule(

@@ -1688,6 +1688,10 @@ msgstr "구독을 취소할 때 기존 이메일도 함께 보관"
 msgid "Also in Slack and Telegram"
 msgstr "Slack과 Telegram에서도 사용 가능"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules.ts
+msgid "Also taken out of the rule “{ruleNames}”"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/ActionAttachmentsField.tsx
 msgid "Always attach"
 msgstr "항상 첨부"

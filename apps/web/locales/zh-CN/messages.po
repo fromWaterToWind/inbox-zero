@@ -1688,6 +1688,10 @@ msgstr "取消订阅时同时归档现有邮件"
 msgid "Also in Slack and Telegram"
 msgstr "也支持 Slack 和 Telegram"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules.ts
+msgid "Also taken out of the rule “{ruleNames}”"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/ActionAttachmentsField.tsx
 msgid "Always attach"
 msgstr "始终附加"

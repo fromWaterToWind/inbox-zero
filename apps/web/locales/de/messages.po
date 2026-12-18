@@ -1688,6 +1688,10 @@ msgstr "Bestehende E-Mails beim Abmelden auch archivieren"
 msgid "Also in Slack and Telegram"
 msgstr "Auch in Slack und Telegram"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-sender-rules.ts
+msgid "Also taken out of the rule “{ruleNames}”"
+msgstr "Auch aus der Regel „{ruleNames}“ genommen"
+
 #: app/(app)/[emailAccountId]/assistant/ActionAttachmentsField.tsx
 msgid "Always attach"
 msgstr "Immer anhängen"
