@@ -611,6 +611,10 @@ msgstr "{messageCount, plural, other {已处理 # 条消息}}"
 msgid "{name} (custom)"
 msgstr "{name}（自定义）"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
+msgid "{names} marked as info, older emails are being deleted in the background"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/calendars/BookingLinkFields.tsx
 msgid "{option} min"
 msgstr "{option} 分钟"
@@ -1258,6 +1262,10 @@ msgstr "再添加一个邮箱"
 msgid "Add another range"
 msgstr "再添加一个时间段"
 
+#: app/(app)/[emailAccountId]/settings/ExtraDigestTimes.tsx
+msgid "Add another time"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/calendars/availability-schedule.ts
 msgid "Add at least one available time range."
 msgstr "至少添加一个可用时间段。"
@@ -1753,6 +1761,10 @@ msgstr "和"
 #: app/(app)/[emailAccountId]/assistant/ResultDisplay.tsx
 msgid "AND"
 msgstr "且"
+
+#: app/(app)/[emailAccountId]/settings/ExtraDigestTimes.tsx
+msgid "and at"
+msgstr ""
 
 #: app/(app)/premium/PricingFrequencyToggle.tsx
 msgid "Annually"
@@ -3172,6 +3184,10 @@ msgstr "正在检查发件人分类..."
 msgid "Checking your inbox..."
 msgstr "正在检查你的收件箱..."
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Checks Gmail for new and sent mail on a timer, for installs without Google push notifications. Last fetched: {lastPolled}"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/ConditionSteps.tsx
 msgid "Choose"
 msgstr "选择"
@@ -3774,6 +3790,10 @@ msgstr "团队成员分享了会话"
 msgid "Conversation shared by you"
 msgstr "你分享了会话"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress.tsx
+msgid "conversations"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/clean/CleanInstructionsStep.tsx
 #: app/(app)/[emailAccountId]/mail/ThreadList.tsx
 #: app/(app)/shared/SharedTabs.tsx
@@ -3930,6 +3950,10 @@ msgstr "无法加载邮件内容：{0}"
 msgid "Could not load the draft's attachments."
 msgstr "无法加载草稿的附件。"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
+msgid "Could not mark as info"
+msgstr ""
+
 #: components/assistant-chat/tools.tsx
 msgid "Could not move these emails to trash."
 msgstr "无法将这些邮件移到废纸篓。"
@@ -3950,6 +3974,10 @@ msgstr "无法移除 {0}。"
 #: app/(app)/[emailAccountId]/compose/compose-error-messages.ts
 msgid "Could not remove the attachment."
 msgstr "无法移除附件。"
+
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Could not save"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/compose/compose-error-messages.ts
 msgid "Could not save this email on the device."
@@ -4527,8 +4555,8 @@ msgid "Deleted drafts"
 msgstr "已删除草稿"
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/hooks.ts
-msgid "Deleted emails from {displayNames}"
-msgstr "已删除来自 {displayNames} 的邮件"
+#~ msgid "Deleted emails from {displayNames}"
+#~ msgstr "已删除来自 {displayNames} 的邮件"
 
 #: app/(app)/[emailAccountId]/drive/AllowedFolders.tsx
 #: app/(app)/[emailAccountId]/drive/DriveSetup.tsx
@@ -4560,6 +4588,10 @@ msgstr "正在删除账号..."
 msgid "Deleting all emails from {name}"
 msgstr "正在删除来自 {name} 的所有邮件"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress.tsx
+msgid "Deleting complete!"
+msgstr ""
+
 #: components/assistant-chat/tools.tsx
 msgid "Deleting drafts"
 msgstr "正在删除草稿"
@@ -4569,8 +4601,16 @@ msgid "Deleting drafts..."
 msgstr "正在删除草稿..."
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/hooks.ts
+msgid "Deleting emails from {displayNames} in the background"
+msgstr ""
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/hooks.ts
 msgid "Deleting emails from {displayNames}..."
 msgstr "正在删除来自 {displayNames} 的邮件..."
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress.tsx
+msgid "Deleting emails in the background..."
+msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/Rules.tsx
 msgid "Deleting rule..."
@@ -5725,6 +5765,10 @@ msgstr "活动、约会和提醒"
 msgid "Every"
 msgstr "每"
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Every {minutes} min"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/meetings/join-rule-options.ts
 msgid "Every call with a video link"
 msgstr "每个带视频链接的会议"
@@ -6277,9 +6321,26 @@ msgstr "反馈"
 msgid "Feedback Form"
 msgstr "反馈表单"
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Fetch new mail"
+msgstr ""
+
+#: app/(app)/[emailAccountId]/mail/FetchMailButton.tsx
+msgid "Fetch new mail now"
+msgstr ""
+
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Fetch now"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/BulkProcessActivityLog.tsx
 msgid "Fetching emails..."
 msgstr "正在获取邮件..."
+
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+#: app/(app)/[emailAccountId]/mail/FetchMailButton.tsx
+msgid "Fetching mail failed"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/drive/DriveSetup.tsx
 #: app/(app)/[emailAccountId]/drive/FilingActivity.tsx
@@ -6920,6 +6981,10 @@ msgstr "隐藏引用内容"
 msgid "Hide recipients"
 msgstr "隐藏收件人"
 
+#: app/(app)/[emailAccountId]/mail/SplitTabs.tsx
+msgid "Hide tab"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/integrations/IntegrationRow.tsx
 msgid "Hide tools"
 msgstr "隐藏工具"
@@ -7449,6 +7514,11 @@ msgstr "个人"
 #: app/(app)/[emailAccountId]/assistant/examples.ts
 msgid "Influencer"
 msgstr "网红"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/BulkActions.tsx
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/common.tsx
+msgid "Info: delete after 14 days"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/settings/DraftKnowledgeSetting.tsx
 msgid "Information the assistant uses when writing replies."
@@ -8612,6 +8682,10 @@ msgstr "营销/推广"
 msgid "Marketing emails and newsletters you likely don't need"
 msgstr "你可能不需要的营销邮件和新闻通讯"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
+msgid "Marking {names} as info..."
+msgstr ""
+
 #: components/assistant-chat/tools.tsx
 msgid "Marking emails as read"
 msgstr "正在将邮件标记为已读"
@@ -9067,6 +9141,10 @@ msgstr "导航"
 msgid "Needs attention"
 msgstr "需要关注"
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "never"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/settings/ApiKeysSection.tsx
 msgid "Never"
 msgstr "从不"
@@ -9098,6 +9176,10 @@ msgstr "新建清理"
 #: app/(app)/shared/activity/ConversationActivity.tsx
 msgid "New comment"
 msgstr "新评论"
+
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "New mail fetched"
+msgstr ""
 
 #: lib/shortcuts/registry.ts
 msgid "New message"
@@ -9470,6 +9552,10 @@ msgstr "目前没有更多需要分类的发件人。"
 msgid "No name"
 msgstr "无名称"
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "No new mail"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/quick-bulk-archive/BulkArchiveTab.tsx
 msgid "No new senders to archive"
 msgstr "没有需要归档的新发件人"
@@ -9802,6 +9888,7 @@ msgid "Number of users by rules executed in selected period"
 msgstr "所选时段内按执行规则数量统计的用户数"
 
 #: app/(app)/[emailAccountId]/assistant/RuleForm.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/SensitiveDataPolicySetting.tsx
 msgid "Off"
 msgstr "关闭"
@@ -10975,6 +11062,10 @@ msgstr "移除排队的消息"
 #: app/(app)/[emailAccountId]/calendars/WeeklyHoursEditor.tsx
 msgid "Remove range"
 msgstr "移除范围"
+
+#: app/(app)/[emailAccountId]/settings/ExtraDigestTimes.tsx
+msgid "Remove time"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/settings/CleanupDraftsSection.tsx
 msgid "Remove unedited drafts created by {BRAND_NAME} that are older than {savedCleanupDays, plural, one {# day} other {# days}}."
@@ -12267,6 +12358,11 @@ msgstr "要让我们为你起草回复吗？"
 #: app/(app)/[emailAccountId]/mail/MailboxItemContextMenu.tsx
 msgid "Show"
 msgstr "显示"
+
+#. placeholder {0}: hidden.name
+#: app/(app)/[emailAccountId]/mail/SplitTabs.tsx
+msgid "Show “{0}” again"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/ActionSteps.tsx
 msgid "Show all fields"
@@ -13629,6 +13725,10 @@ msgstr "已移到废纸篓的邮件"
 #: components/assistant-chat/tools.tsx
 msgid "Trashing emails"
 msgstr "正在将邮件移到废纸篓"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
+msgid "Treat {names} as info? New emails are deleted 14 days after they arrive, older ones are deleted now."
+msgstr ""
 
 #: lib/shortcuts/registry.ts
 msgid "Triage"

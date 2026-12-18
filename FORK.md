@@ -26,3 +26,5 @@ Grundsatz: Alles, was automatisch passiert, ist in Inbox Zero selbst einstellbar
 | fertig | Eigene Mac-App aus dem Fork (`eigene-mac-app.yml`, `electron-builder.fork.yml`): arm64, ohne Apple-Signatur, ohne Menüleisten-Helfer, ohne Upstream-Auto-Update; gleiche appId, nutzt also den vorhandenen lokalen Speicher | – |
 | offen | Assistent lernt aus eigenen Antworten (nicht aus Labels) | – |
 | fertig | Helfer `abhaken` entfällt, Inbox Zero labelt ein- und ausgehend selbst | Helfer `abhaken` |
+
+**Texte:** Nach neuen `t`/`<Trans>`-Texten `cd apps/web && npx lingui extract` laufen lassen und dann die deutsche Übersetzung in `locales/de/messages.po` eintragen. Nur von Hand in die de-Datei eintragen reicht nicht: Die englische Oberfläche zeigt sonst Kennungen wie „RXIm-j“ statt Text.

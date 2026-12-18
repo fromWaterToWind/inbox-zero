@@ -611,6 +611,10 @@ msgstr "{messageCount, plural, one {# message handled} other {# messages handled
 msgid "{name} (custom)"
 msgstr "{name} (custom)"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
+msgid "{names} marked as info, older emails are being deleted in the background"
+msgstr "{names} marked as info, older emails are being deleted in the background"
+
 #: app/(app)/[emailAccountId]/calendars/BookingLinkFields.tsx
 msgid "{option} min"
 msgstr "{option} min"
@@ -1258,6 +1262,10 @@ msgstr "Add another email"
 msgid "Add another range"
 msgstr "Add another range"
 
+#: app/(app)/[emailAccountId]/settings/ExtraDigestTimes.tsx
+msgid "Add another time"
+msgstr "Add another time"
+
 #: app/(app)/[emailAccountId]/calendars/availability-schedule.ts
 msgid "Add at least one available time range."
 msgstr "Add at least one available time range."
@@ -1753,6 +1761,10 @@ msgstr "and"
 #: app/(app)/[emailAccountId]/assistant/ResultDisplay.tsx
 msgid "AND"
 msgstr "AND"
+
+#: app/(app)/[emailAccountId]/settings/ExtraDigestTimes.tsx
+msgid "and at"
+msgstr "and at"
 
 #: app/(app)/premium/PricingFrequencyToggle.tsx
 msgid "Annually"
@@ -3778,6 +3790,10 @@ msgstr "Conversation shared by a teammate"
 msgid "Conversation shared by you"
 msgstr "Conversation shared by you"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress.tsx
+msgid "conversations"
+msgstr "conversations"
+
 #: app/(app)/[emailAccountId]/clean/CleanInstructionsStep.tsx
 #: app/(app)/[emailAccountId]/mail/ThreadList.tsx
 #: app/(app)/shared/SharedTabs.tsx
@@ -3933,6 +3949,10 @@ msgstr "Could not load email content: {0}"
 #: app/(app)/[emailAccountId]/compose/compose-error-messages.ts
 msgid "Could not load the draft's attachments."
 msgstr "Could not load the draft's attachments."
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
+msgid "Could not mark as info"
+msgstr "Could not mark as info"
 
 #: components/assistant-chat/tools.tsx
 msgid "Could not move these emails to trash."
@@ -4535,8 +4555,8 @@ msgid "Deleted drafts"
 msgstr "Deleted drafts"
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/hooks.ts
-msgid "Deleted emails from {displayNames}"
-msgstr "Deleted emails from {displayNames}"
+#~ msgid "Deleted emails from {displayNames}"
+#~ msgstr "Deleted emails from {displayNames}"
 
 #: app/(app)/[emailAccountId]/drive/AllowedFolders.tsx
 #: app/(app)/[emailAccountId]/drive/DriveSetup.tsx
@@ -4568,6 +4588,10 @@ msgstr "Deleting account..."
 msgid "Deleting all emails from {name}"
 msgstr "Deleting all emails from {name}"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress.tsx
+msgid "Deleting complete!"
+msgstr "Deleting complete!"
+
 #: components/assistant-chat/tools.tsx
 msgid "Deleting drafts"
 msgstr "Deleting drafts"
@@ -4577,8 +4601,16 @@ msgid "Deleting drafts..."
 msgstr "Deleting drafts..."
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/hooks.ts
+msgid "Deleting emails from {displayNames} in the background"
+msgstr "Deleting emails from {displayNames} in the background"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/hooks.ts
 msgid "Deleting emails from {displayNames}..."
 msgstr "Deleting emails from {displayNames}..."
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress.tsx
+msgid "Deleting emails in the background..."
+msgstr "Deleting emails in the background..."
 
 #: app/(app)/[emailAccountId]/assistant/Rules.tsx
 msgid "Deleting rule..."
@@ -6949,6 +6981,10 @@ msgstr "Hide quoted content"
 msgid "Hide recipients"
 msgstr "Hide recipients"
 
+#: app/(app)/[emailAccountId]/mail/SplitTabs.tsx
+msgid "Hide tab"
+msgstr "Hide tab"
+
 #: app/(app)/[emailAccountId]/integrations/IntegrationRow.tsx
 msgid "Hide tools"
 msgstr "Hide tools"
@@ -7478,6 +7514,11 @@ msgstr "Individual"
 #: app/(app)/[emailAccountId]/assistant/examples.ts
 msgid "Influencer"
 msgstr "Influencer"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/BulkActions.tsx
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/common.tsx
+msgid "Info: delete after 14 days"
+msgstr "Info: delete after 14 days"
 
 #: app/(app)/[emailAccountId]/assistant/settings/DraftKnowledgeSetting.tsx
 msgid "Information the assistant uses when writing replies."
@@ -8640,6 +8681,10 @@ msgstr "Marketing / Promotional"
 #: app/(app)/[emailAccountId]/quick-bulk-archive/BulkArchiveTab.tsx
 msgid "Marketing emails and newsletters you likely don't need"
 msgstr "Marketing emails and newsletters you likely don't need"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
+msgid "Marking {names} as info..."
+msgstr "Marking {names} as info..."
 
 #: components/assistant-chat/tools.tsx
 msgid "Marking emails as read"
@@ -11018,6 +11063,10 @@ msgstr "Remove queued message"
 msgid "Remove range"
 msgstr "Remove range"
 
+#: app/(app)/[emailAccountId]/settings/ExtraDigestTimes.tsx
+msgid "Remove time"
+msgstr "Remove time"
+
 #: app/(app)/[emailAccountId]/settings/CleanupDraftsSection.tsx
 msgid "Remove unedited drafts created by {BRAND_NAME} that are older than {savedCleanupDays, plural, one {# day} other {# days}}."
 msgstr "Remove unedited drafts created by {BRAND_NAME} that are older than {savedCleanupDays, plural, one {# day} other {# days}}."
@@ -12309,6 +12358,11 @@ msgstr "Should we draft replies for you?"
 #: app/(app)/[emailAccountId]/mail/MailboxItemContextMenu.tsx
 msgid "Show"
 msgstr "Show"
+
+#. placeholder {0}: hidden.name
+#: app/(app)/[emailAccountId]/mail/SplitTabs.tsx
+msgid "Show “{0}” again"
+msgstr "Show “{0}” again"
 
 #: app/(app)/[emailAccountId]/assistant/ActionSteps.tsx
 msgid "Show all fields"
@@ -13671,6 +13725,10 @@ msgstr "Trashed emails"
 #: components/assistant-chat/tools.tsx
 msgid "Trashing emails"
 msgstr "Trashing emails"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
+msgid "Treat {names} as info? New emails are deleted 14 days after they arrive, older ones are deleted now."
+msgstr "Treat {names} as info? New emails are deleted 14 days after they arrive, older ones are deleted now."
 
 #: lib/shortcuts/registry.ts
 msgid "Triage"

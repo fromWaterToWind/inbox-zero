@@ -611,6 +611,10 @@ msgstr "{messageCount, plural, one {# mensaje gestionado} other {# mensajes gest
 msgid "{name} (custom)"
 msgstr "{name} (personalizada)"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
+msgid "{names} marked as info, older emails are being deleted in the background"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/calendars/BookingLinkFields.tsx
 msgid "{option} min"
 msgstr "{option} min"
@@ -1258,6 +1262,10 @@ msgstr "Añadir otro correo"
 msgid "Add another range"
 msgstr "Añadir otro intervalo"
 
+#: app/(app)/[emailAccountId]/settings/ExtraDigestTimes.tsx
+msgid "Add another time"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/calendars/availability-schedule.ts
 msgid "Add at least one available time range."
 msgstr "Añade al menos un intervalo de tiempo disponible."
@@ -1753,6 +1761,10 @@ msgstr "y"
 #: app/(app)/[emailAccountId]/assistant/ResultDisplay.tsx
 msgid "AND"
 msgstr "Y"
+
+#: app/(app)/[emailAccountId]/settings/ExtraDigestTimes.tsx
+msgid "and at"
+msgstr ""
 
 #: app/(app)/premium/PricingFrequencyToggle.tsx
 msgid "Annually"
@@ -3172,6 +3184,10 @@ msgstr "Comprobando las categorías de remitentes..."
 msgid "Checking your inbox..."
 msgstr "Revisando tu bandeja de entrada..."
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Checks Gmail for new and sent mail on a timer, for installs without Google push notifications. Last fetched: {lastPolled}"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/ConditionSteps.tsx
 msgid "Choose"
 msgstr "Elegir"
@@ -3774,6 +3790,10 @@ msgstr "Conversación compartida por un compañero de equipo"
 msgid "Conversation shared by you"
 msgstr "Conversación compartida por ti"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress.tsx
+msgid "conversations"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/clean/CleanInstructionsStep.tsx
 #: app/(app)/[emailAccountId]/mail/ThreadList.tsx
 #: app/(app)/shared/SharedTabs.tsx
@@ -3930,6 +3950,10 @@ msgstr "No se pudo cargar el contenido del correo: {0}"
 msgid "Could not load the draft's attachments."
 msgstr "No se pudieron cargar los adjuntos del borrador."
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
+msgid "Could not mark as info"
+msgstr ""
+
 #: components/assistant-chat/tools.tsx
 msgid "Could not move these emails to trash."
 msgstr "No se pudieron enviar estos correos a la papelera."
@@ -3950,6 +3974,10 @@ msgstr "No se pudo quitar {0}."
 #: app/(app)/[emailAccountId]/compose/compose-error-messages.ts
 msgid "Could not remove the attachment."
 msgstr "No se pudo quitar el adjunto."
+
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Could not save"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/compose/compose-error-messages.ts
 msgid "Could not save this email on the device."
@@ -4527,8 +4555,8 @@ msgid "Deleted drafts"
 msgstr "Borradores eliminados"
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/hooks.ts
-msgid "Deleted emails from {displayNames}"
-msgstr "Se eliminaron los correos de {displayNames}"
+#~ msgid "Deleted emails from {displayNames}"
+#~ msgstr "Se eliminaron los correos de {displayNames}"
 
 #: app/(app)/[emailAccountId]/drive/AllowedFolders.tsx
 #: app/(app)/[emailAccountId]/drive/DriveSetup.tsx
@@ -4560,6 +4588,10 @@ msgstr "Eliminando cuenta..."
 msgid "Deleting all emails from {name}"
 msgstr "Eliminando todos los correos de {name}"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress.tsx
+msgid "Deleting complete!"
+msgstr ""
+
 #: components/assistant-chat/tools.tsx
 msgid "Deleting drafts"
 msgstr "Eliminando borradores"
@@ -4569,8 +4601,16 @@ msgid "Deleting drafts..."
 msgstr "Eliminando borradores..."
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/hooks.ts
+msgid "Deleting emails from {displayNames} in the background"
+msgstr ""
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/hooks.ts
 msgid "Deleting emails from {displayNames}..."
 msgstr "Eliminando correos de {displayNames}..."
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/TrashProgress.tsx
+msgid "Deleting emails in the background..."
+msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/Rules.tsx
 msgid "Deleting rule..."
@@ -5725,6 +5765,10 @@ msgstr "Eventos, citas y recordatorios"
 msgid "Every"
 msgstr "Cada"
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Every {minutes} min"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/meetings/join-rule-options.ts
 msgid "Every call with a video link"
 msgstr "Todas las llamadas con enlace de vídeo"
@@ -6277,9 +6321,26 @@ msgstr "Comentarios"
 msgid "Feedback Form"
 msgstr "Formulario de comentarios"
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Fetch new mail"
+msgstr ""
+
+#: app/(app)/[emailAccountId]/mail/FetchMailButton.tsx
+msgid "Fetch new mail now"
+msgstr ""
+
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "Fetch now"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/assistant/BulkProcessActivityLog.tsx
 msgid "Fetching emails..."
 msgstr "Obteniendo correos..."
+
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+#: app/(app)/[emailAccountId]/mail/FetchMailButton.tsx
+msgid "Fetching mail failed"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/drive/DriveSetup.tsx
 #: app/(app)/[emailAccountId]/drive/FilingActivity.tsx
@@ -6920,6 +6981,10 @@ msgstr "Ocultar contenido citado"
 msgid "Hide recipients"
 msgstr "Ocultar destinatarios"
 
+#: app/(app)/[emailAccountId]/mail/SplitTabs.tsx
+msgid "Hide tab"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/integrations/IntegrationRow.tsx
 msgid "Hide tools"
 msgstr "Ocultar herramientas"
@@ -7449,6 +7514,11 @@ msgstr "Particular"
 #: app/(app)/[emailAccountId]/assistant/examples.ts
 msgid "Influencer"
 msgstr "Influencer"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/BulkActions.tsx
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/common.tsx
+msgid "Info: delete after 14 days"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/settings/DraftKnowledgeSetting.tsx
 msgid "Information the assistant uses when writing replies."
@@ -8612,6 +8682,10 @@ msgstr "Marketing / Promociones"
 msgid "Marketing emails and newsletters you likely don't need"
 msgstr "Correos de marketing y newsletters que probablemente no necesitas"
 
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
+msgid "Marking {names} as info..."
+msgstr ""
+
 #: components/assistant-chat/tools.tsx
 msgid "Marking emails as read"
 msgstr "Marcando correos como leídos"
@@ -9067,6 +9141,10 @@ msgstr "Navegación"
 msgid "Needs attention"
 msgstr "Requiere atención"
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "never"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/settings/ApiKeysSection.tsx
 msgid "Never"
 msgstr "Nunca"
@@ -9098,6 +9176,10 @@ msgstr "Nueva limpieza"
 #: app/(app)/shared/activity/ConversationActivity.tsx
 msgid "New comment"
 msgstr "Nuevo comentario"
+
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "New mail fetched"
+msgstr ""
 
 #: lib/shortcuts/registry.ts
 msgid "New message"
@@ -9470,6 +9552,10 @@ msgstr "No hay más remitentes que categorizar por ahora."
 msgid "No name"
 msgstr "Sin nombre"
 
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
+msgid "No new mail"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/quick-bulk-archive/BulkArchiveTab.tsx
 msgid "No new senders to archive"
 msgstr "No hay remitentes nuevos que archivar"
@@ -9802,6 +9888,7 @@ msgid "Number of users by rules executed in selected period"
 msgstr "Número de usuarios según las reglas ejecutadas en el periodo seleccionado"
 
 #: app/(app)/[emailAccountId]/assistant/RuleForm.tsx
+#: app/(app)/[emailAccountId]/assistant/settings/MailPollingSetting.tsx
 #: app/(app)/[emailAccountId]/assistant/settings/SensitiveDataPolicySetting.tsx
 msgid "Off"
 msgstr "Desactivado"
@@ -10975,6 +11062,10 @@ msgstr "Quitar mensaje en cola"
 #: app/(app)/[emailAccountId]/calendars/WeeklyHoursEditor.tsx
 msgid "Remove range"
 msgstr "Quitar intervalo"
+
+#: app/(app)/[emailAccountId]/settings/ExtraDigestTimes.tsx
+msgid "Remove time"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/settings/CleanupDraftsSection.tsx
 msgid "Remove unedited drafts created by {BRAND_NAME} that are older than {savedCleanupDays, plural, one {# day} other {# days}}."
@@ -12267,6 +12358,11 @@ msgstr "¿Quieres que redactemos respuestas por ti?"
 #: app/(app)/[emailAccountId]/mail/MailboxItemContextMenu.tsx
 msgid "Show"
 msgstr "Mostrar"
+
+#. placeholder {0}: hidden.name
+#: app/(app)/[emailAccountId]/mail/SplitTabs.tsx
+msgid "Show “{0}” again"
+msgstr ""
 
 #: app/(app)/[emailAccountId]/assistant/ActionSteps.tsx
 msgid "Show all fields"
@@ -13629,6 +13725,10 @@ msgstr "Correos enviados a la papelera"
 #: components/assistant-chat/tools.tsx
 msgid "Trashing emails"
 msgstr "Enviando correos a la papelera"
+
+#: app/(app)/[emailAccountId]/bulk-unsubscribe/use-info-senders.ts
+msgid "Treat {names} as info? New emails are deleted 14 days after they arrive, older ones are deleted now."
+msgstr ""
 
 #: lib/shortcuts/registry.ts
 msgid "Triage"
