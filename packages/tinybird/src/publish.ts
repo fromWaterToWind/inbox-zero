@@ -16,9 +16,21 @@ const tinybirdPublishEmailAction = tb.buildIngestEndpoint({
   event: tinybirdEmailAction,
 });
 
+// Fork: installs without Tinybird keep the actions in their own database. The
+// web app sets the recorder at start (see apps/web/utils/email-actions). It
+// lives on globalThis because Next.js may load this module more than once.
+type EmailActionRecorder = (event: TinybirdEmailAction) => Promise<void>;
+const RECORDER_KEY = Symbol.for("inboxzero.emailActionRecorder");
+type RecorderHolder = { [RECORDER_KEY]?: EmailActionRecorder };
+
+export function setEmailActionRecorder(recorder: EmailActionRecorder) {
+  (globalThis as RecorderHolder)[RECORDER_KEY] = recorder;
+}
+
 export async function publishEmailAction(
   event: TinybirdEmailAction,
 ): Promise<void> {
+  await (globalThis as RecorderHolder)[RECORDER_KEY]?.(event);
   if (!isTinybirdEnabled()) return;
   await tinybirdPublishEmailAction(event);
 }

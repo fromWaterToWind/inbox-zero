@@ -3080,3 +3080,16 @@ enum ClaudeDraftStatus {
   FAILED
   SKIPPED
 }
+
+/// Fork: archive and delete actions for the analytics card, for installs
+/// without Tinybird (see utils/email-actions/local-log.ts).
+model EmailActionLog {
+  id           String   @id @default(cuid())
+  createdAt    DateTime @default(now())
+  ownerEmail   String
+  threadId     String
+  action       String
+  actionSource String
+
+  @@index([ownerEmail, createdAt])
+}

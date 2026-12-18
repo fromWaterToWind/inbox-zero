@@ -1,14 +1,19 @@
 import { NextResponse } from "next/server";
 import { withEmailAccount } from "@/utils/middleware";
 import { getEmailActionsByDay, isTinybirdEnabled } from "@inboxzero/tinybird";
+import { getLocalEmailActionsByDay } from "@/utils/email-actions/local-log";
 
 export type EmailActionStatsResponse = Awaited<
   ReturnType<typeof getEmailActionStats>
 >;
 
 async function getEmailActionStats({ userEmail }: { userEmail: string }) {
+  // Fork: without Tinybird the counts come from the own database.
   if (!isTinybirdEnabled()) {
-    return { result: [], disabled: true as const };
+    return {
+      result: await getLocalEmailActionsByDay(userEmail),
+      disabled: false as const,
+    };
   }
 
   const result = (

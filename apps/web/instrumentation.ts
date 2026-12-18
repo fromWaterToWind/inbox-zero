@@ -7,6 +7,10 @@ export function register() {
     import("@/utils/mail-polling/scheduler")
       .then((m) => m.startMailPollScheduler())
       .catch((error) => Sentry.captureException(error));
+    // Fork: archive/delete counts for analytics without Tinybird.
+    import("@/utils/email-actions/local-log")
+      .then((m) => m.startLocalEmailActionLog())
+      .catch((error) => Sentry.captureException(error));
     // this is your Sentry.init call from `sentry.server.config.js|ts`
     Sentry.init({
       dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
