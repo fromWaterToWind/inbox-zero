@@ -16,10 +16,14 @@ export type BulkRunState = {
   runResult: { count: number } | null;
   // Set while the email provider is rate limiting the run.
   rateLimitResumeAt: Date | null;
+  // Fork: emails the run will go through, counted before it starts.
+  estimatedTotal: number | null;
+  startedAt: Date | null;
 };
 
 export type BulkRunAction =
-  | { type: "START" }
+  | { type: "START"; startedAt: Date }
+  | { type: "TOTAL_ESTIMATED"; total: number }
   | { type: "THREADS_QUEUED"; threads: Thread[] }
   | { type: "COMPLETE"; count: number }
   | { type: "PAUSE" }
@@ -35,6 +39,8 @@ export const initialBulkRunState: BulkRunState = {
   stoppedCount: null,
   runResult: null,
   rateLimitResumeAt: null,
+  estimatedTotal: null,
+  startedAt: null,
 };
 
 export function bulkRunReducer(
@@ -51,7 +57,13 @@ export function bulkRunReducer(
         stoppedCount: null,
         runResult: null,
         rateLimitResumeAt: null,
+        estimatedTotal: null,
+        startedAt: action.startedAt,
       };
+
+    case "TOTAL_ESTIMATED":
+      if (!isRunActive(state.status)) return state;
+      return { ...state, estimatedTotal: action.total };
 
     case "THREADS_QUEUED": {
       const nextIds = new Set(state.processedThreadIds);

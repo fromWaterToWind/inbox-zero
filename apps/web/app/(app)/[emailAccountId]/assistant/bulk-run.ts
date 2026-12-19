@@ -23,6 +23,11 @@ import {
 
 const BATCH_SIZE = 25;
 
+// Provider "before" filters are exclusive; the selected calendar day is inclusive.
+export function getBulkRunBefore(endDate: Date | undefined) {
+  return endDate ? startOfDay(addDays(endDate, 1)) : undefined;
+}
+
 export async function onRun(
   emailAccountId: string,
   {
@@ -54,8 +59,7 @@ export async function onRun(
   let completedInBatch = 0;
   let aborted = false;
   const abortController = new AbortController();
-  // Provider "before" filters are exclusive; the selected calendar day is inclusive.
-  const before = endDate ? startOfDay(addDays(endDate, 1)) : undefined;
+  const before = getBulkRunBefore(endDate);
   const retrier = createBulkRunRetrier({
     onWaiting: (resumeAt) => onRateLimitWait?.(resumeAt),
     // Fewer emails in flight keeps the run from immediately re-triggering the limit.

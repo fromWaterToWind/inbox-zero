@@ -364,6 +364,10 @@ msgstr "{attachmentCount, plural, other {이미지 #개}}"
 msgid "{completed} of {total} completed"
 msgstr "{total}개 중 {completed}개 완료"
 
+#: app/(app)/[emailAccountId]/assistant/BulkRunProgressBar.tsx
+msgid "{completed} of {total} emails ({percent}%)"
+msgstr ""
+
 #: app/(app)/[emailAccountId]/setup/SetupContent.tsx
 msgid "{completedCount} of {totalSteps} completed"
 msgstr "{totalSteps}개 중 {completedCount}개 완료"
@@ -1097,6 +1101,10 @@ msgstr "모든 통화 요약"
 #: app/(app)/[emailAccountId]/mail/NewSplitDialog.tsx
 msgid "a week"
 msgstr "일주일"
+
+#: app/(app)/[emailAccountId]/assistant/BulkRunProgressBar.tsx
+msgid "about {minutesLeft} min left"
+msgstr ""
 
 #: app/(app)/settings/SettingsContent.tsx
 msgid "Account"
@@ -7778,6 +7786,10 @@ msgstr "이 이메일 계속 받기"
 #: components/EndTrialButton.tsx
 msgid "Keep my free trial"
 msgstr "무료 체험 유지하기"
+
+#: app/(app)/[emailAccountId]/assistant/BulkRunProgressBar.tsx
+msgid "Keep this tab open and the Mac awake. Closing it stops the run; emails already processed stay processed."
+msgstr ""
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/hooks.ts
 msgid "Keeping {count, plural, one {# sender} other {# senders}}..."

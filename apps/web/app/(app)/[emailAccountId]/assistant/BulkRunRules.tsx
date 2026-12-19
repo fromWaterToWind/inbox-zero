@@ -43,6 +43,9 @@ import {
 } from "@/app/(app)/[emailAccountId]/assistant/bulk-run-rules-reducer";
 import { EndTrialButton } from "@/components/EndTrialButton";
 import { onRun } from "@/app/(app)/[emailAccountId]/assistant/bulk-run";
+import { fetchBulkRunTotal } from "@/app/(app)/[emailAccountId]/assistant/bulk-run-total";
+import { getBulkRunProgress } from "@/app/(app)/[emailAccountId]/assistant/bulk-run-progress";
+import { BulkRunProgressBar } from "@/app/(app)/[emailAccountId]/assistant/BulkRunProgressBar";
 import { useAiAutomationStatus } from "@/hooks/useAiAutomationStatus";
 
 const TRIAL_BULK_PROCESS_EMAIL_LIMIT = 2000;
@@ -110,7 +113,7 @@ export function BulkRunRules() {
 
   const handleStart = async () => {
     const runId = ++runIdRef.current;
-    dispatch({ type: "START" });
+    dispatch({ type: "START", startedAt: new Date() });
 
     if (!startDate) {
       toastError({ description: t`Please select a start date` });
@@ -127,6 +130,16 @@ export function BulkRunRules() {
 
     // Ensure queue is not paused from a previous run
     resumeAiQueue();
+
+    fetchBulkRunTotal(emailAccountId, {
+      startDate,
+      endDate,
+      includeRead: isIncludeReadEnabled,
+      rerun: isRerunEnabled,
+    }).then((total) => {
+      if (runIdRef.current !== runId || total === null) return;
+      dispatch({ type: "TOTAL_ESTIMATED", total });
+    });
 
     try {
       abortRef.current = await onRun(
@@ -203,7 +216,18 @@ export function BulkRunRules() {
               <Trans>Run your rules on emails already in your inbox.</Trans>
             </DialogDescription>
           </DialogHeader>
-          {progressMessage && (
+          {isRunActive && (
+            <BulkRunProgressBar
+              progress={getBulkRunProgress({
+                completed,
+                queued: state.processedThreadIds.size,
+                estimatedTotal: state.estimatedTotal,
+                startedAt: state.startedAt,
+                now: new Date(),
+              })}
+            />
+          )}
+          {!isRunActive && progressMessage && (
             <div className="rounded-md border border-green-200 bg-green-50 px-2 py-1.5 dark:border-green-800 dark:bg-green-950">
               <SectionDescription className="mt-0">
                 {progressMessage}

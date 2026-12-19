@@ -42,9 +42,34 @@ function createMockThread(id: string): ThreadsResponse["threads"][number] {
 }
 
 describe("bulkRunReducer", () => {
+  describe("TOTAL_ESTIMATED action", () => {
+    it("keeps the counted total of a running run", () => {
+      const running = bulkRunReducer(initialBulkRunState, {
+        type: "START",
+        startedAt: new Date(),
+      });
+      const result = bulkRunReducer(running, {
+        type: "TOTAL_ESTIMATED",
+        total: 180,
+      });
+      expect(result.estimatedTotal).toBe(180);
+    });
+
+    it("ignores a count that arrives after the run ended", () => {
+      const result = bulkRunReducer(initialBulkRunState, {
+        type: "TOTAL_ESTIMATED",
+        total: 180,
+      });
+      expect(result.estimatedTotal).toBeNull();
+    });
+  });
+
   describe("START action", () => {
     it("transitions from idle to processing", () => {
-      const result = bulkRunReducer(initialBulkRunState, { type: "START" });
+      const result = bulkRunReducer(initialBulkRunState, {
+        type: "START",
+        startedAt: new Date(),
+      });
 
       expect(result.status).toBe("processing");
       expect(result.processedThreadIds.size).toBe(0);
@@ -63,7 +88,10 @@ describe("bulkRunReducer", () => {
         runResult: { count: 5 },
       };
 
-      const result = bulkRunReducer(stateWithData, { type: "START" });
+      const result = bulkRunReducer(stateWithData, {
+        type: "START",
+        startedAt: new Date(),
+      });
 
       expect(result.status).toBe("processing");
       expect(result.processedThreadIds.size).toBe(0);

@@ -364,6 +364,10 @@ msgstr "{attachmentCount, plural, one {# Bild} other {# Bilder}}"
 msgid "{completed} of {total} completed"
 msgstr "{completed} von {total} erledigt"
 
+#: app/(app)/[emailAccountId]/assistant/BulkRunProgressBar.tsx
+msgid "{completed} of {total} emails ({percent}%)"
+msgstr "{completed} von {total} Mails ({percent} %)"
+
 #: app/(app)/[emailAccountId]/setup/SetupContent.tsx
 msgid "{completedCount} of {totalSteps} completed"
 msgstr "{completedCount} von {totalSteps} erledigt"
@@ -1097,6 +1101,10 @@ msgstr "Eine Zusammenfassung jedes Calls"
 #: app/(app)/[emailAccountId]/mail/NewSplitDialog.tsx
 msgid "a week"
 msgstr "eine Woche"
+
+#: app/(app)/[emailAccountId]/assistant/BulkRunProgressBar.tsx
+msgid "about {minutesLeft} min left"
+msgstr "noch ca. {minutesLeft} Min."
 
 #: app/(app)/settings/SettingsContent.tsx
 msgid "Account"
@@ -7778,6 +7786,10 @@ msgstr "Diese E-Mails weiter erhalten"
 #: components/EndTrialButton.tsx
 msgid "Keep my free trial"
 msgstr "Meine kostenlose Testphase behalten"
+
+#: app/(app)/[emailAccountId]/assistant/BulkRunProgressBar.tsx
+msgid "Keep this tab open and the Mac awake. Closing it stops the run; emails already processed stay processed."
+msgstr "Diesen Tab offen lassen und den Mac wach halten. Schließen stoppt den Lauf; schon sortierte Mails bleiben sortiert."
 
 #: app/(app)/[emailAccountId]/bulk-unsubscribe/hooks.ts
 msgid "Keeping {count, plural, one {# sender} other {# senders}}..."
