@@ -7,6 +7,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import type { BatchExecutedRulesResponse } from "@/app/api/user/executed-rules/batch/route";
 import type { ThreadsResponse } from "@/app/api/threads/route";
 import { Badge } from "@/components/Badge";
+import { getPendingMessageIds } from "@/app/(app)/[emailAccountId]/assistant/activity-log-polling";
 
 export type ActivityLogEntry = {
   id: string;
@@ -145,28 +146,14 @@ export function BulkProcessActivityLog({
     }
   }, [loading]);
 
-  // Get message IDs from processed threads
-  const messageIds = Array.from(processedThreadIds)
-    .map((threadId) => {
-      const thread = threads.find((t) => t.id === threadId);
-      return thread?.messages?.[thread.messages.length - 1]?.id;
-    })
-    .filter((id): id is string => !!id)
-    .slice(-20); // Keep last 20
+  const pendingMessageIds = getPendingMessageIds(activityLog);
 
-  // Check if all items in activity log are completed
-  const allCompleted =
-    activityLog.length > 0 &&
-    activityLog.every((entry) => entry.status === "completed");
-
-  // Poll for executed rules - keep polling while there are unprocessed messages
+  // Poll for executed rules while entries in the log still wait for one
   const { data: executedRulesData } = useSWR<BatchExecutedRulesResponse>(
-    messageIds.length > 0 && !allCompleted
-      ? `/api/user/executed-rules/batch?messageIds=${messageIds.join(",")}`
+    pendingMessageIds.length > 0
+      ? `/api/user/executed-rules/batch?messageIds=${pendingMessageIds.join(",")}`
       : null,
-    {
-      refreshInterval: messageIds.length > 0 && !allCompleted ? 2000 : 0,
-    },
+    { refreshInterval: pendingMessageIds.length > 0 ? 2000 : 0 },
   );
 
   // Update activity log when threads are queued or rules are executed
