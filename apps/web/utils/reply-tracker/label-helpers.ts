@@ -10,6 +10,7 @@ import { getRuleLabel } from "@/utils/rule/consts";
 import { labelMessageAndSync } from "@/utils/label.server";
 import { logReplyTrackerError } from "./error-logging";
 import { isThreadNotFoundError } from "@/utils/email/thread-not-found";
+import { isStatusRuleWithoutLabel } from "./status-rule-label";
 
 export type LabelIds = Record<
   ConversationStatus,
@@ -144,6 +145,7 @@ export async function applyThreadStatusLabel({
   });
 
   const addLabel = async (): Promise<boolean> => {
+    if (await isStatusRuleWithoutLabel(emailAccountId, systemType)) return true;
     let targetLabel = dbLabels[systemType];
 
     // If we don't have labelId from DB, fetch/create it

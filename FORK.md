@@ -25,6 +25,7 @@ Grundsatz: Alles, was automatisch passiert, ist in Inbox Zero selbst einstellbar
 | fertig | Analytics liest die Kopfdaten aus dem lokalen Mail-Speicher der Mac-App (`readStatsMessages`) statt sie von Gmail zu holen; ohne lokalen Speicher (Browser) wie bisher Gmail | – |
 | fertig | Eigene Mac-App aus dem Fork (`eigene-mac-app.yml`, `electron-builder.fork.yml`): arm64, ohne Apple-Signatur, ohne Menüleisten-Helfer, ohne Upstream-Auto-Update; gleiche appId, nutzt also den vorhandenen lokalen Speicher | – |
 | offen | Assistent lernt aus eigenen Antworten (nicht aus Labels) | – |
+| fertig | Status-Regel ohne Label-Aktion (Actioned) setzt kein Label mehr, verfolgt Antworten aber weiter (status-rule-label.ts) | – |
 | fertig | Modell lernt aus Label-Korrekturen auch anderer Absender (Beispiele im Prompt, correction-examples.ts); feste Absender-Regeln aus eigenen KI-Entscheidungen per AI_SENDER_PATTERN_LEARNING_ENABLED=false aus | – |
 | fertig | Absenderliste zeigt auch Absender ohne Abmelde-Link von Anfang an (Häkchen im Filter-Menü blendet sie aus); Absender-Overlay liest in der Mac-App lokal | – |
 | fertig | Analytics-Karte „archiviert und gelöscht“ ohne Tinybird: `publishEmailAction` gibt jede Aktion an einen lokalen Rekorder (`utils/email-actions/local-log.ts`, Tabelle `EmailActionLog`), die Karte liest daraus; Regel-Aktionen vor dem 18.12. per Migration nachgetragen | Tinybird (US-Cloud) |
