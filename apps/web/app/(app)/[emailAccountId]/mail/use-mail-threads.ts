@@ -13,10 +13,12 @@ import type { ThreadsQuery } from "@/utils/threads/validation";
 export function useMailThreads({
   emailAccountId,
   query,
+  remoteSearch,
   enabled = true,
 }: {
   emailAccountId: string;
   query: ThreadsQuery;
+  remoteSearch?: boolean;
   enabled?: boolean;
 }) {
   const hiddenDraftMessageIds = useHiddenDraftMessageIds(emailAccountId);
@@ -35,6 +37,7 @@ export function useMailThreads({
     emailAccountId,
     query,
     predicate,
+    remoteSearch,
     enabled,
   });
 }

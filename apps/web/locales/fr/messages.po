@@ -11750,6 +11750,10 @@ msgstr "Rechercher des dossiers"
 msgid "Search folders..."
 msgstr "Rechercher des dossiers..."
 
+#: app/(app)/[emailAccountId]/mail/GmailSearchHint.tsx
+msgid "Search Gmail too"
+msgstr ""
+
 #: components/assistant-chat/tools.tsx
 msgid "Search Inbox"
 msgstr "Rechercher dans la boîte de réception"
@@ -12524,6 +12528,10 @@ msgstr "Les afficher"
 #: app/(app)/[emailAccountId]/drive/FilingActivity.tsx
 msgid "Showing {0} of {1, plural, one {# filing} other {# filings}}"
 msgstr "Affichage de {0} sur {1, plural, one {# classement} other {# classements}}"
+
+#: app/(app)/[emailAccountId]/mail/GmailSearchHint.tsx
+msgid "Showing locally stored matches only."
+msgstr ""
 
 #: components/email-list/AttachmentPreview.tsx
 msgid "Showing part of this file. Download it to see everything."

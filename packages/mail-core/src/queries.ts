@@ -119,6 +119,9 @@ export const conversationQuerySchema = z.object({
   order: z.literal("newest_first"),
   pageSize: z.number().int().min(1).max(100),
   after: z.string().max(512).nullable(),
+  // Fork: false keeps a text search on the local store; the provider is
+  // searched only once the user asks for it.
+  remoteSearch: z.boolean().optional(),
 });
 export type ConversationQuery = z.infer<typeof conversationQuerySchema>;
 
@@ -222,6 +225,7 @@ export function canonicalizeQuery(query: ConversationQuery): string {
     order: query.order,
     pageSize: query.pageSize,
     after: query.after,
+    remoteSearch: query.remoteSearch,
   });
 }
 

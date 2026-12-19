@@ -831,6 +831,7 @@ export function createMailEngine(input: {
     query: ConversationQuery,
     wantedPages: number,
   ) {
+    if (query.remoteSearch === false) return;
     for (const accountId of query.accountIds) {
       for (const predicate of extractTextPredicates(query.predicate)) {
         const key = remoteSearchKey(accountId, predicate);
@@ -906,7 +907,7 @@ export function createMailEngine(input: {
     query: ConversationQuery,
   ): MailboxView["searchStatus"] {
     const predicates = extractTextPredicates(query.predicate);
-    if (!predicates.length) return;
+    if (!predicates.length || query.remoteSearch === false) return;
     let loading = false;
     for (const accountId of query.accountIds) {
       for (const predicate of predicates) {

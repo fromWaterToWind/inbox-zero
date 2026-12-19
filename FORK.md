@@ -33,5 +33,6 @@ Grundsatz: Alles, was automatisch passiert, ist in Inbox Zero selbst einstellbar
 | fertig | Helfer `abhaken` entfällt, Inbox Zero labelt ein- und ausgehend selbst | Helfer `abhaken` |
 | fertig | „Vergangene Mails verarbeiten“ zeigt einen Fortschrittsbalken mit Gesamtzahl und Restzeit: die Gesamtzahl zählt `utils/bulk-run/count-bulk-run-threads.ts` aus der lokalen Mail-Kopie (`/api/user/bulk-run-count`), die Rechnung steht in `bulk-run-progress.ts`. Vorher kannte die Anzeige nur die gerade geladenen 25. | – |
 | fertig | Das Protokoll in „Vergangene Mails verarbeiten“ fragt die Regel für jede noch offene Zeile ab (`activity-log-polling.ts`). Upstream fragte nur die letzten 20 von 25, darum blieben die obersten 5 jeder Seite ohne Regel. | – |
+| fertig | Suche in der Mail-Ansicht bleibt im lokalen Speicher; Gmail wird erst nach Klick auf „Auch in Gmail suchen“ gefragt. Die Engine kennt dafür `remoteSearch: false` in `ConversationQuery` (`packages/mail-core`), darum braucht die Mac-App einen Neubau. | – |
 
 **Texte:** Nach neuen `t`/`<Trans>`-Texten `cd apps/web && npx lingui extract` laufen lassen und dann die deutsche Übersetzung in `locales/de/messages.po` eintragen. Nur von Hand in die de-Datei eintragen reicht nicht: Die englische Oberfläche zeigt sonst Kennungen wie „RXIm-j“ statt Text.

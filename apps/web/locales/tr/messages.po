@@ -11750,6 +11750,10 @@ msgstr "Klasör ara"
 msgid "Search folders..."
 msgstr "Klasör ara..."
 
+#: app/(app)/[emailAccountId]/mail/GmailSearchHint.tsx
+msgid "Search Gmail too"
+msgstr ""
+
 #: components/assistant-chat/tools.tsx
 msgid "Search Inbox"
 msgstr "Gelen kutusunda ara"
@@ -12524,6 +12528,10 @@ msgstr "Göster"
 #: app/(app)/[emailAccountId]/drive/FilingActivity.tsx
 msgid "Showing {0} of {1, plural, one {# filing} other {# filings}}"
 msgstr "{1, plural, one {# dosyalamanın} other {# dosyalamanın}} {0} tanesi gösteriliyor"
+
+#: app/(app)/[emailAccountId]/mail/GmailSearchHint.tsx
+msgid "Showing locally stored matches only."
+msgstr ""
 
 #: components/email-list/AttachmentPreview.tsx
 msgid "Showing part of this file. Download it to see everything."

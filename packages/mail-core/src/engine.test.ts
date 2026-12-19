@@ -126,6 +126,56 @@ describe("mail engine command admission", () => {
   });
 });
 
+describe("mail engine local-only search", () => {
+  function searchQuery(remoteSearch?: boolean): ConversationQuery {
+    return {
+      accountIds: ["acc-1"],
+      predicate: { kind: "text", field: "any", value: "dhl", match: "term" },
+      order: "newest_first",
+      pageSize: 1,
+      after: null,
+      remoteSearch,
+    };
+  }
+
+  async function searchesFor(query: ConversationQuery) {
+    const enqueueSearch = vi.fn(async () => ({
+      databaseEpoch: "test",
+      sequence: 0,
+    }));
+    let read = false;
+    const store = {
+      readMailboxView: async () => {
+        read = true;
+        return {
+          revision: { databaseEpoch: "test", sequence: 1 },
+          view: { conversations: [] },
+        };
+      },
+      enqueueSearch,
+      close: async () => {},
+    } as unknown as MailStore;
+    const engine = createMailEngine({
+      store,
+      source: idleSource(),
+      executor: idleExecutor(),
+      runtime: createHostRuntime(),
+    });
+    engine.observeMailbox(query);
+    await waitUntil(() => read);
+    await engine.close();
+    return enqueueSearch.mock.calls.length;
+  }
+
+  it("asks the provider by default", async () => {
+    expect(await searchesFor(searchQuery())).toBe(1);
+  });
+
+  it("stays on the local store when remote search is off", async () => {
+    expect(await searchesFor(searchQuery(false))).toBe(0);
+  });
+});
+
 describe("mail engine idle catch-up scheduling", () => {
   it("emits committed incremental pages, excluding stale results", async () => {
     const onSyncPageCommitted = vi.fn();

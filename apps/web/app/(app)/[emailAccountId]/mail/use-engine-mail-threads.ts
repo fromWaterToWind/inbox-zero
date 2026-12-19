@@ -26,6 +26,7 @@ export function useEngineMailThreads({
   accounts,
   query,
   predicate,
+  remoteSearch,
   enabled = true,
 }: {
   emailAccountId: string;
@@ -33,6 +34,8 @@ export function useEngineMailThreads({
   accounts?: Record<string, CombinedListThread["account"]>;
   query: ThreadsQuery;
   predicate?: MailPredicate;
+  // Fork: false searches only the local store, see ConversationQuery.
+  remoteSearch?: boolean;
   enabled?: boolean;
 }) {
   const { t } = useLingui();
@@ -46,8 +49,12 @@ export function useEngineMailThreads({
       accountIds: resolvedAccountIds,
       query,
     });
-    return predicate ? { ...baseQuery, predicate } : baseQuery;
-  }, [resolvedAccountIds, query, predicate]);
+    return {
+      ...baseQuery,
+      ...(predicate ? { predicate } : {}),
+      ...(remoteSearch === undefined ? {} : { remoteSearch }),
+    };
+  }, [resolvedAccountIds, query, predicate, remoteSearch]);
   const mailbox = useMailboxWindow(conversationQuery, {
     client,
     enabled: enabled && Boolean(client),

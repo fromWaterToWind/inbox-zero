@@ -20,6 +20,7 @@ export function useCombinedMailThreads({
   isUnread,
   labelNames,
   searchQuery,
+  remoteSearch,
 }: {
   accounts: CombinedListThread["account"][];
   emailAccountId: string;
@@ -27,6 +28,7 @@ export function useCombinedMailThreads({
   isUnread: boolean;
   labelNames?: string[];
   searchQuery?: string;
+  remoteSearch?: boolean;
 }) {
   const accountIds = useMemo(
     () => accounts.map((account) => account.id),
@@ -62,6 +64,7 @@ export function useCombinedMailThreads({
     accounts: accountsById,
     query,
     predicate: searchQuery ? undefined : predicate,
+    remoteSearch,
     enabled,
   });
   return {

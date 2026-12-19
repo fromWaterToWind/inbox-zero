@@ -161,6 +161,7 @@ import { LoadingMiniSpinner } from "@/components/Loading";
 import { LoadingContent } from "@/components/LoadingContent";
 import { ErrorDisplay } from "@/components/ErrorDisplay";
 import { Button } from "@/components/ui/button";
+import { GmailSearchHint } from "@/app/(app)/[emailAccountId]/mail/GmailSearchHint";
 import { useTeamCommentsAvailable } from "@/components/team-comments/use-team-comments-available";
 import { getEmailMessageCellActions } from "@/components/EmailMessageCellActions";
 import type { ThreadsQuery } from "@/utils/threads/validation";
@@ -402,6 +403,11 @@ export function MailShell() {
     return () => clearTimeout(timeout);
   }, [searchQuery]);
   const searchSettled = !searchQuery || searchQuery === settledSearch;
+  // Fork: a search stays on the local store until the user asks for Gmail.
+  const [gmailSearchQuery, setGmailSearchQuery] = useState<string | null>(null);
+  const remoteSearch = searchQuery
+    ? gmailSearchQuery === searchQuery
+    : undefined;
   const setSearch = useCallback(
     (value: string) => {
       setSearchDraft(undefined);
@@ -519,6 +525,7 @@ export function MailShell() {
   const accountThreadState = useMailThreads({
     emailAccountId,
     query,
+    remoteSearch,
     enabled: !isAllAccounts && searchSettled && !isScheduledView,
   });
   const combinedThreadState = useCombinedMailThreads({
@@ -533,6 +540,7 @@ export function MailShell() {
       ),
     labelNames: searchQuery ? undefined : activeCombinedLabelNames,
     searchQuery: searchQuery ?? undefined,
+    remoteSearch,
   });
   const { labelsByAccount } = combinedThreadState;
   const splitCountAccountIds = useMemo(
@@ -2435,6 +2443,11 @@ export function MailShell() {
                             loaded emails.
                           </Trans>
                         </div>
+                      ) : null}
+                      {searchQuery && remoteSearch === false ? (
+                        <GmailSearchHint
+                          onSearchGmail={() => setGmailSearchQuery(searchQuery)}
+                        />
                       ) : null}
                       <LoadingContent
                         loading={
