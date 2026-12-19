@@ -1094,6 +1094,10 @@ msgstr "メールの閲覧と送信ができる高速なアプリ。"
 msgid "a month"
 msgstr "1か月"
 
+#: app/(app)/[emailAccountId]/assistant/BulkRunRules.tsx
+msgid "A run started earlier is still processing emails in the background."
+msgstr ""
+
 #: app/(app)/[emailAccountId]/meetings/MeetingRecorderOnboarding.tsx
 msgid "A summary of every call"
 msgstr "すべての通話の要約"
@@ -12876,6 +12880,10 @@ msgstr "未完了"
 #: app/(app)/[emailAccountId]/smart-categories/Uncategorized.tsx
 msgid "Stop"
 msgstr "停止"
+
+#: app/(app)/[emailAccountId]/assistant/BulkRunRules.tsx
+msgid "Stop it"
+msgstr ""
 
 #: components/voice/VoiceOverlay.tsx
 msgid "Stop recording"

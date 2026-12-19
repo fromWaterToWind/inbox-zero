@@ -1094,6 +1094,10 @@ msgstr "一款可快速阅读和发送邮件的应用。"
 msgid "a month"
 msgstr "一个月"
 
+#: app/(app)/[emailAccountId]/assistant/BulkRunRules.tsx
+msgid "A run started earlier is still processing emails in the background."
+msgstr ""
+
 #: app/(app)/[emailAccountId]/meetings/MeetingRecorderOnboarding.tsx
 msgid "A summary of every call"
 msgstr "每次通话的摘要"
@@ -12876,6 +12880,10 @@ msgstr "仍未处理"
 #: app/(app)/[emailAccountId]/smart-categories/Uncategorized.tsx
 msgid "Stop"
 msgstr "停止"
+
+#: app/(app)/[emailAccountId]/assistant/BulkRunRules.tsx
+msgid "Stop it"
+msgstr ""
 
 #: components/voice/VoiceOverlay.tsx
 msgid "Stop recording"

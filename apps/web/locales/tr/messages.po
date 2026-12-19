@@ -1094,6 +1094,10 @@ msgstr "E-postalarınızı okumak ve göndermek için hızlı bir uygulama."
 msgid "a month"
 msgstr "bir ay"
 
+#: app/(app)/[emailAccountId]/assistant/BulkRunRules.tsx
+msgid "A run started earlier is still processing emails in the background."
+msgstr ""
+
 #: app/(app)/[emailAccountId]/meetings/MeetingRecorderOnboarding.tsx
 msgid "A summary of every call"
 msgstr "Her görüşmenin özeti"
@@ -12876,6 +12880,10 @@ msgstr "Hâlâ açık"
 #: app/(app)/[emailAccountId]/smart-categories/Uncategorized.tsx
 msgid "Stop"
 msgstr "Durdur"
+
+#: app/(app)/[emailAccountId]/assistant/BulkRunRules.tsx
+msgid "Stop it"
+msgstr ""
 
 #: components/voice/VoiceOverlay.tsx
 msgid "Stop recording"

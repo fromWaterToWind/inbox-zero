@@ -46,6 +46,11 @@ import { onRun } from "@/app/(app)/[emailAccountId]/assistant/bulk-run";
 import { fetchBulkRunTotal } from "@/app/(app)/[emailAccountId]/assistant/bulk-run-total";
 import { getBulkRunProgress } from "@/app/(app)/[emailAccountId]/assistant/bulk-run-progress";
 import { BulkRunProgressBar } from "@/app/(app)/[emailAccountId]/assistant/BulkRunProgressBar";
+import {
+  hasActiveBulkRun,
+  holdBulkRun,
+  stopActiveBulkRun,
+} from "@/app/(app)/[emailAccountId]/assistant/active-bulk-run";
 import { useAiAutomationStatus } from "@/hooks/useAiAutomationStatus";
 
 const TRIAL_BULK_PROCESS_EMAIL_LIMIT = 2000;
@@ -88,7 +93,8 @@ export function BulkRunRules() {
   const [rerun, setRerun] = useState(false);
   const [generateDraftReplies, setGenerateDraftReplies] = useState(false);
 
-  const abortRef = useRef<() => void>(undefined);
+  // A run started on an earlier visit of this page may still be going.
+  const [earlierRunActive, setEarlierRunActive] = useState(hasActiveBulkRun);
   const runIdRef = useRef(0);
 
   // Derived state
@@ -112,6 +118,8 @@ export function BulkRunRules() {
   useBeforeUnload(isBusy);
 
   const handleStart = async () => {
+    stopActiveBulkRun();
+    setEarlierRunActive(false);
     const runId = ++runIdRef.current;
     dispatch({ type: "START", startedAt: new Date() });
 
@@ -141,8 +149,10 @@ export function BulkRunRules() {
       dispatch({ type: "TOTAL_ESTIMATED", total });
     });
 
+    let stopRun: (() => void) | undefined;
+    const releaseRun = holdBulkRun(() => stopRun?.());
     try {
-      abortRef.current = await onRun(
+      stopRun = await onRun(
         emailAccountId,
         {
           startDate,
@@ -159,6 +169,7 @@ export function BulkRunRules() {
           dispatch({ type: "THREADS_QUEUED", threads });
         },
         (completionStatus, count) => {
+          releaseRun();
           if (runIdRef.current !== runId) return;
           if (completionStatus !== "success") {
             dispatch({ type: "STOP", completedCount: count });
@@ -173,6 +184,7 @@ export function BulkRunRules() {
         },
       );
     } catch (error) {
+      releaseRun();
       console.error("Failed to start bulk processing:", error);
       toastError({
         title: t`Failed to start`,
@@ -194,7 +206,12 @@ export function BulkRunRules() {
 
   const handleStop = () => {
     dispatch({ type: "STOP", completedCount: completed });
-    abortRef.current?.();
+    stopActiveBulkRun();
+  };
+
+  const handleStopEarlierRun = () => {
+    stopActiveBulkRun();
+    setEarlierRunActive(false);
   };
 
   const progressMessage = getProgressMessage(state, remaining, i18n);
@@ -216,6 +233,27 @@ export function BulkRunRules() {
               <Trans>Run your rules on emails already in your inbox.</Trans>
             </DialogDescription>
           </DialogHeader>
+          {earlierRunActive && !isRunActive && (
+            <div
+              role="status"
+              className="flex items-center justify-between gap-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-amber-900 text-sm dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100"
+            >
+              <span>
+                <Trans>
+                  A run started earlier is still processing emails in the
+                  background.
+                </Trans>
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleStopEarlierRun}
+              >
+                <Trans>Stop it</Trans>
+              </Button>
+            </div>
+          )}
           {isRunActive && (
             <BulkRunProgressBar
               progress={getBulkRunProgress({
